@@ -38,7 +38,7 @@ html, body {
   min-height: 100%;
   background: var(--bg-top);
   color: var(--ink);
-  font-family: "Gaegu", "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   overflow-x: hidden;
 }
 
@@ -127,9 +127,9 @@ body {
 }
 
 .board-subtitle {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--ink-dim);
   margin: 0;
 }
@@ -259,10 +259,11 @@ body {
 }
 
 .cell-text {
-  font-family: "Gaegu", "Jua", "Pretendard", sans-serif;
-  font-size: clamp(12px, 3.05vw, 15px);
+  font-family: "Pretendard", sans-serif;
+  font-size: clamp(11px, 2.8vw, 13.5px);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
   word-break: keep-all;
   overflow-wrap: anywhere;
   position: relative;
@@ -281,14 +282,14 @@ body {
 
 .cell-name {
   margin-top: 3px;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: clamp(10.5px, 2.6vw, 13px);
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: clamp(10.5px, 2.5vw, 12.5px);
+  font-weight: 400;
+  line-height: 1.15;
   color: var(--pink-dark);
   background: #FFFFFF;
   border: 1px solid var(--pink-border);
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: 999px;
   max-width: 96%;
   overflow: hidden;
@@ -309,8 +310,8 @@ body {
 
 .cell.done .cell-text {
   color: #5A3544;
-  font-size: clamp(10.8px, 2.55vw, 13px);
-  line-height: 1.14;
+  font-size: clamp(9.5px, 2.3vw, 11.5px);
+  line-height: 1.18;
 }
 
 .cell.done.has-sig .cell-name {
@@ -345,9 +346,9 @@ body {
 }
 
 .progress-note {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink-dim);
   background: var(--surface);
   border: 1px solid var(--mint-border);
@@ -404,9 +405,9 @@ body {
 
 .hint-line {
   text-align: center;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--ink-dim);
   padding: 0 6px;
   margin: 2px 0 0;
@@ -674,11 +675,11 @@ body {
 }
 
 .record-q {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  font-family: "Pretendard", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--ink);
-  line-height: 1.24;
+  line-height: 1.32;
   word-break: keep-all;
 }
 
@@ -691,13 +692,13 @@ body {
 }
 
 .record-who {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--pink-dark);
   background: var(--pink-soft);
   border: 1px solid var(--pink-border);
-  padding: 1px 9px;
+  padding: 2px 9px;
   border-radius: 999px;
 }
 
