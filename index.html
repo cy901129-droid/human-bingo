@@ -6,24 +6,27 @@
 <title>어떤 동료가 있을까요?</title>
 <style>
 :root {
-  --bg-top: #FFFFFF;
-  --bg-mint: #EBFBF5;
-  --bg-pink: #FFF1F5;
+  --canvas: #FCFBF8;
   --surface: #FFFFFF;
-  --surface-soft: #F5FCF9;
-  --ink: #1F2D2A;
-  --ink-dim: #566B66;
-  --mint: #1FB58D;
-  --mint-dark: #138F6E;
-  --mint-soft: #E3F9F1;
-  --mint-border: #B5EBD8;
-  --pink: #F26492;
-  --pink-dark: #D94878;
-  --pink-soft: #FFF0F5;
-  --pink-border: #FFC2D5;
-  --shadow-sm: 0 2px 8px rgba(31, 181, 141, 0.08);
-  --shadow-md: 0 8px 24px rgba(31, 45, 42, 0.08);
-  --shadow-lg: 0 18px 44px rgba(31, 45, 42, 0.16);
+  --surface-tint: #F7FBF9;
+  --ink: #222B29;
+  --ink-soft: #5A6B67;
+  --ink-muted: #8FA19D;
+  --mint: #1BB289;
+  --mint-deep: #11896A;
+  --mint-soft: #E9FAF3;
+  --mint-mid: #CCF3E4;
+  --mint-line: rgba(27, 178, 137, 0.22);
+  --rose: #EE608C;
+  --rose-deep: #D33F70;
+  --rose-soft: #FFF1F5;
+  --rose-mid: #FFE3EC;
+  --rose-line: rgba(238, 96, 140, 0.28);
+  --honey: #DC8C12;
+  --honey-soft: #FFF8E8;
+  --shadow-tray: 0 14px 36px rgba(24, 46, 40, 0.08), 0 2px 6px rgba(24, 46, 40, 0.04);
+  --shadow-card: 0 6px 20px rgba(24, 46, 40, 0.06);
+  --shadow-sheet: 0 22px 56px rgba(20, 36, 32, 0.2);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -36,26 +39,28 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--bg-top);
+  background: var(--canvas);
   color: var(--ink);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   overflow-x: hidden;
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 10% 5%, var(--bg-mint) 0%, transparent 52%),
-    radial-gradient(ellipse at 92% 18%, var(--bg-pink) 0%, transparent 48%),
-    radial-gradient(ellipse at 50% 95%, #F2FCF8 0%, transparent 60%),
-    #FFFFFF;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 8% 0%, rgba(204, 243, 228, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 48% at 95% 8%, rgba(255, 222, 233, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(255, 245, 218, 0.55) 0%, transparent 65%),
+    radial-gradient(rgba(34, 43, 41, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
-  padding-bottom: calc(20px + var(--safe-bottom));
+  padding-bottom: calc(26px + var(--safe-bottom));
 }
 
-/* Confetti layer */
+/* Confetti */
 #confetti-layer {
   position: fixed;
   inset: 0;
@@ -75,51 +80,36 @@ body {
 }
 
 @keyframes confetti-fall {
-  0% {
-    transform: translateY(0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(105vh) rotate(720deg) scale(0.8);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg) scale(0.78); opacity: 0; }
 }
 
-/* Main wrapper */
+/* Main container */
 .app {
   width: 100%;
-  max-width: 640px;
+  max-width: 620px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 16px 12px 0;
-  gap: 12px;
+  padding: 20px 14px 0;
+  gap: 13px;
 }
 
-/* Header */
-.board-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 2px 10px;
-  border-bottom: 2px dashed var(--mint-border);
-}
-
-.title-block {
+/* Centered hero header */
+.hero {
+  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 0;
 }
 
 .board-title {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: clamp(22px, 5.8vw, 28px);
+  font-size: clamp(27px, 7vw, 34px);
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -127,64 +117,80 @@ body {
 }
 
 .board-subtitle {
-  font-family: "Pretendard", sans-serif;
+  margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-dim);
-  margin: 0;
+  color: var(--ink-soft);
+  letter-spacing: -0.01em;
 }
 
-.score-rack {
-  display: flex;
-  gap: 7px;
-  flex-shrink: 0;
-}
-
-.score-pill {
+/* Unified stats bar */
+.stats-card {
   background: var(--surface);
-  border: 1.5px solid var(--mint-border);
-  border-radius: 14px;
-  padding: 5px 8px;
-  min-width: 54px;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
+  border: 1.5px solid rgba(34, 43, 41, 0.06);
+  border-radius: 20px;
+  padding: 11px 14px 10px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-.score-pill.bingo-pill {
-  border-color: var(--pink-border);
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
 }
 
-.score-pill.bingo-active {
-  border-color: var(--pink);
-  background: var(--pink-soft);
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  position: relative;
 }
 
-.score-pill.total-pill {
-  border-color: #F5C76A;
-  background: #FFFBEF;
+.stat-item + .stat-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: rgba(34, 43, 41, 0.09);
 }
 
-.score-num {
+.stat-num {
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 17px;
+  font-size: 21px;
   line-height: 1.1;
-  color: var(--mint-dark);
   font-variant-numeric: tabular-nums;
 }
 
-.score-pill.bingo-pill .score-num {
-  color: var(--pink-dark);
-}
+.stat-item.is-count .stat-num { color: var(--mint-deep); }
+.stat-item.is-bingo .stat-num { color: var(--rose-deep); }
+.stat-item.is-score .stat-num { color: var(--honey); }
 
-.score-pill.total-pill .score-num {
-  color: #C77A00;
-}
-
-.score-label {
-  font-size: 11px;
+.stat-label {
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--ink-dim);
-  margin-top: 1px;
+  color: var(--ink-soft);
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: #F0F3F2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mint) 0%, #64D9B6 48%, var(--rose) 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Bingo alert banner */
@@ -192,15 +198,15 @@ body {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: linear-gradient(90deg, var(--mint-soft) 0%, var(--pink-soft) 100%);
-  border: 1.5px solid var(--pink-border);
+  gap: 6px;
+  background: linear-gradient(90deg, var(--mint-soft) 0%, var(--rose-soft) 100%);
+  border: 1.5px solid var(--rose-line);
   border-radius: 14px;
   padding: 9px 14px;
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 16px;
-  color: var(--pink-dark);
-  box-shadow: var(--shadow-sm);
+  color: var(--rose-deep);
+  box-shadow: 0 4px 12px rgba(238, 96, 140, 0.1);
   animation: pop-in 0.28s ease-out;
 }
 
@@ -214,21 +220,22 @@ body {
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* Grid frame */
+/* Grid tray */
 .board-frame {
   position: relative;
   width: 100%;
-  background: var(--surface);
-  border: 2px solid var(--mint-border);
-  border-radius: 18px;
-  padding: 6px;
-  box-shadow: var(--shadow-md);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(27, 178, 137, 0.16);
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: var(--shadow-tray);
 }
 
 .bingo-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
+  gap: 6px;
   width: 100%;
 }
 
@@ -240,29 +247,30 @@ body {
   justify-content: center;
   text-align: center;
   min-width: 0;
-  min-height: 86px;
-  padding: 6px 3px 5px;
-  background: #FAFDFC;
-  border: 1.5px solid #DCF3EB;
-  border-radius: 12px;
+  min-height: 88px;
+  padding: 7px 3px 6px;
+  background: var(--surface);
+  border: 1.5px solid rgba(34, 43, 41, 0.08);
+  border-radius: 14px;
   color: var(--ink);
   font-family: inherit;
   cursor: pointer;
   user-select: none;
   overflow: hidden;
-  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 2px 0 rgba(34, 43, 41, 0.04);
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .cell:active {
-  transform: scale(0.94);
-  background: var(--mint-soft);
+  transform: translateY(1px) scale(0.95);
+  box-shadow: none;
 }
 
 .cell-text {
   font-family: "Pretendard", sans-serif;
   font-size: clamp(10.6px, 2.75vw, 13px);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.25;
   letter-spacing: -0.025em;
   text-align: center;
   white-space: pre-line;
@@ -275,9 +283,12 @@ body {
 
 .cell-sig {
   margin-top: 3px;
-  width: 92%;
-  max-height: 28px;
+  width: 90%;
+  max-height: 25px;
   object-fit: contain;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 6px;
+  padding: 1px 2px;
   position: relative;
   z-index: 3;
   pointer-events: none;
@@ -286,13 +297,13 @@ body {
 .cell-name {
   margin-top: 3px;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: clamp(10.5px, 2.5vw, 12.5px);
+  font-size: clamp(10px, 2.4vw, 12px);
   font-weight: 400;
   line-height: 1.15;
-  color: var(--pink-dark);
+  color: var(--rose-deep);
   background: #FFFFFF;
-  border: 1px solid var(--pink-border);
-  padding: 2px 6px;
+  border: 1px solid var(--rose-line);
+  padding: 1.5px 6px;
   border-radius: 999px;
   max-width: 96%;
   overflow: hidden;
@@ -302,97 +313,112 @@ body {
   z-index: 3;
 }
 
-/* Completed signed cell (soft pink) */
+/* Signed cell (blossom pink) */
 .cell.done {
-  background: var(--pink-soft);
-  border-color: var(--pink);
+  background: linear-gradient(180deg, var(--rose-soft) 0%, var(--rose-mid) 100%);
+  border-color: var(--rose);
   justify-content: flex-start;
-  padding-top: 5px;
-  box-shadow: inset 0 0 0 1px rgba(242, 100, 146, 0.12);
+  padding-top: 6px;
+  box-shadow: 0 2px 0 rgba(238, 96, 140, 0.22);
+}
+
+.cell.done::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
 }
 
 .cell.done .cell-text {
-  color: #5A3544;
-  font-size: clamp(9.5px, 2.3vw, 11.5px);
+  color: #5B2E40;
+  font-size: clamp(9.2px, 2.25vw, 11.2px);
   line-height: 1.18;
+  padding-right: 4px;
 }
 
-.cell.done.has-sig .cell-name {
-  margin-top: 2px;
-  font-size: clamp(9.8px, 2.35vw, 12px);
-}
-
-/* Cell that is part of a completed bingo line (fresh mint highlight) */
+/* Bingo line cell (fresh mint) */
 .cell.in-bingo {
-  background: var(--mint-soft);
+  background: linear-gradient(180deg, var(--mint-soft) 0%, var(--mint-mid) 100%);
   border-color: var(--mint);
-  box-shadow: 0 0 0 1.5px rgba(31, 181, 141, 0.35), inset 0 0 10px rgba(31, 181, 141, 0.1);
+  box-shadow: 0 2px 0 rgba(27, 178, 137, 0.28), 0 0 0 2px rgba(27, 178, 137, 0.14);
+}
+
+.cell.in-bingo::after {
+  background: var(--mint);
 }
 
 .cell.in-bingo .cell-text {
-  color: #144A3B;
+  color: #134A3B;
 }
 
 .cell.in-bingo .cell-name {
   color: #FFFFFF;
-  background: var(--mint-dark);
-  border-color: var(--mint-dark);
+  background: var(--mint-deep);
+  border-color: var(--mint-deep);
 }
 
-/* Line progress chips */
+/* Near-bingo chip */
 .line-status {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  padding: 2px 2px 0;
 }
 
 .progress-note {
-  font-family: "Pretendard", sans-serif;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-dim);
+  color: var(--ink-soft);
   background: var(--surface);
-  border: 1px solid var(--mint-border);
+  border: 1px solid rgba(27, 178, 137, 0.22);
   border-radius: 999px;
-  padding: 4px 12px;
-  box-shadow: var(--shadow-sm);
+  padding: 5px 13px;
+  box-shadow: 0 2px 8px rgba(24, 46, 40, 0.05);
 }
 
 .progress-note strong {
-  color: var(--pink-dark);
+  color: var(--rose-deep);
   font-weight: 700;
 }
 
-/* Bottom control bar */
+/* Floating action capsule */
 .action-bar {
   background: var(--surface);
-  border: 1.5px solid var(--mint-border);
-  border-radius: 16px;
-  padding: 8px;
-  box-shadow: var(--shadow-sm);
+  border: 1.5px solid rgba(34, 43, 41, 0.06);
+  border-radius: 18px;
+  padding: 7px;
+  box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 
 .tray-btn {
   appearance: none;
-  border: 1.5px solid var(--mint-border);
-  border-radius: 12px;
+  border: 1.5px solid transparent;
+  border-radius: 13px;
   min-height: 44px;
   padding: 8px 6px;
-  background: var(--surface-soft);
-  color: var(--mint-dark);
+  background: var(--surface-tint);
+  color: var(--mint-deep);
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
   transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.tray-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .tray-btn:active {
@@ -401,27 +427,29 @@ body {
 }
 
 .tray-btn.danger {
-  color: var(--pink-dark);
-  background: var(--pink-soft);
-  border-color: var(--pink-border);
+  color: var(--rose-deep);
+  background: var(--rose-soft);
+}
+
+.tray-btn.danger:active {
+  background: var(--rose-mid);
 }
 
 .hint-line {
   text-align: center;
-  font-family: "Pretendard", sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--ink-dim);
-  padding: 0 6px;
-  margin: 2px 0 0;
+  color: var(--ink-muted);
+  padding: 0 8px;
+  margin: 0;
 }
 
 /* Bottom Sheet / Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(31, 45, 42, 0.36);
-  backdrop-filter: blur(2px);
+  background: rgba(24, 36, 33, 0.36);
+  backdrop-filter: blur(4px);
   display: none;
   align-items: flex-end;
   justify-content: center;
@@ -437,17 +465,24 @@ body {
   width: 100%;
   max-width: 480px;
   background: var(--surface);
-  border: 2px solid var(--mint-border);
-  border-radius: 24px;
-  padding: 18px 18px 16px;
-  box-shadow: var(--shadow-lg);
-  animation: sheet-up 0.2s ease-out;
+  border-radius: 26px;
+  padding: 10px 20px 20px;
+  box-shadow: var(--shadow-sheet);
+  animation: sheet-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   max-height: 88dvh;
   overflow-y: auto;
 }
 
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: #E2E8E6;
+  margin: 0 auto 14px;
+}
+
 @keyframes sheet-up {
-  from { transform: translateY(24px); opacity: 0; }
+  from { transform: translateY(28px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 
@@ -456,16 +491,16 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .modal-badge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--mint-dark);
+  color: var(--mint-deep);
   background: var(--mint-soft);
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 6px;
 }
@@ -473,8 +508,8 @@ body {
 .modal-prompt {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 20px;
-  line-height: 1.32;
+  font-size: 21px;
+  line-height: 1.3;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -484,10 +519,10 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1.5px solid var(--mint-border);
-  background: var(--surface-soft);
-  color: var(--ink-dim);
-  font-size: 19px;
+  border: none;
+  background: #F3F6F5;
+  color: var(--ink-soft);
+  font-size: 20px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -496,36 +531,41 @@ body {
 
 .close-btn:active {
   transform: scale(0.92);
+  background: #E7ECEA;
 }
 
 .field-label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--ink-soft);
   margin: 8px 0 6px;
 }
 
 .text-input {
   width: 100%;
-  min-height: 46px;
-  border-radius: 12px;
-  border: 1.5px solid var(--mint-border);
-  background: var(--surface-soft);
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid #E3EBE8;
+  background: #F8FBFA;
   color: var(--ink);
   font-size: 16px;
+  font-weight: 600;
   font-family: inherit;
   padding: 10px 14px;
   outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .text-input::placeholder {
-  color: #8CA29C;
+  color: #A0B2AE;
+  font-weight: 500;
 }
 
 .text-input:focus {
   border-color: var(--mint);
   background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(27, 178, 137, 0.12);
 }
 
 /* Signature pad */
@@ -534,7 +574,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 14px 0 6px;
+  margin: 15px 0 6px;
 }
 
 .sig-header .field-label {
@@ -544,15 +584,15 @@ body {
 .sig-tools {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .pen-dot {
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   border-radius: 50%;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 1.5px #CBD5E1;
+  box-shadow: 0 0 0 1.5px #D4DDD9;
   cursor: pointer;
   padding: 0;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -565,11 +605,11 @@ body {
 
 .sig-clear-btn {
   appearance: none;
-  border: 1px solid var(--pink-border);
-  background: var(--pink-soft);
-  color: var(--pink-dark);
-  border-radius: 8px;
-  padding: 4px 9px;
+  border: none;
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  border-radius: 9px;
+  padding: 5px 10px;
   font-size: 12px;
   font-family: inherit;
   font-weight: 700;
@@ -583,15 +623,28 @@ body {
 .sig-pad-wrap {
   position: relative;
   width: 100%;
-  height: 148px;
-  border-radius: 16px;
-  border: 2px dashed var(--mint-border);
-  background: #F8FEFC;
+  height: 152px;
+  border-radius: 18px;
+  border: 1.5px solid #DCE8E4;
+  background: #FBFEFD;
   overflow: hidden;
   touch-action: none;
+  box-shadow: inset 0 2px 6px rgba(24, 46, 40, 0.04);
+}
+
+.sig-pad-wrap::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 28px;
+  border-bottom: 1.5px dashed rgba(34, 43, 41, 0.14);
+  pointer-events: none;
 }
 
 .sig-pad-wrap canvas {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
@@ -602,13 +655,15 @@ body {
 .sig-placeholder {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-bottom: 14px;
   pointer-events: none;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 18px;
-  color: #93B5AB;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #A0B6B0;
 }
 
 .sig-placeholder.hidden {
@@ -618,44 +673,43 @@ body {
 .modal-actions {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .btn-primary, .btn-secondary, .btn-danger {
   flex: 1;
-  min-height: 48px;
-  border-radius: 14px;
+  min-height: 50px;
+  border-radius: 16px;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: transform 0.1s ease;
+  border: none;
+  transition: transform 0.1s ease, opacity 0.15s ease;
 }
 
 .btn-primary:active, .btn-secondary:active, .btn-danger:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--mint) 0%, #37C8A0 100%);
+  background: linear-gradient(135deg, var(--mint) 0%, #2BC89E 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(31, 181, 141, 0.28);
+  box-shadow: 0 6px 16px rgba(27, 178, 137, 0.28);
 }
 
 .btn-primary.incomplete {
-  opacity: 0.62;
+  opacity: 0.56;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: var(--surface-soft);
+  background: #F1F5F4;
   color: var(--ink);
-  border-color: var(--mint-border);
 }
 
 .btn-danger {
-  background: var(--pink-soft);
-  color: var(--pink-dark);
-  border-color: var(--pink-border);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
 }
 
 /* Record list */
@@ -663,14 +717,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .record-item {
-  background: var(--surface-soft);
-  border: 1px solid var(--mint-border);
-  border-radius: 14px;
-  padding: 10px 12px;
+  background: var(--surface-tint);
+  border: 1px solid rgba(27, 178, 137, 0.16);
+  border-radius: 16px;
+  padding: 11px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -678,11 +732,10 @@ body {
 }
 
 .record-q {
-  font-family: "Pretendard", sans-serif;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
-  line-height: 1.32;
+  line-height: 1.3;
   word-break: keep-all;
 }
 
@@ -697,34 +750,33 @@ body {
 .record-who {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 14px;
-  font-weight: 400;
-  color: var(--pink-dark);
-  background: var(--pink-soft);
-  border: 1px solid var(--pink-border);
-  padding: 2px 9px;
+  color: var(--rose-deep);
+  background: var(--rose-soft);
+  padding: 2px 10px;
   border-radius: 999px;
 }
 
 .record-sig {
-  width: 86px;
+  width: 88px;
   height: 32px;
   object-fit: contain;
   background: #FFFFFF;
-  border: 1px solid var(--mint-border);
+  border: 1px solid #E3ECE9;
   border-radius: 8px;
   padding: 2px;
 }
 
 .empty-state {
   text-align: center;
-  padding: 24px 12px;
-  color: var(--ink-dim);
+  padding: 26px 12px;
+  color: var(--ink-soft);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.55;
   white-space: pre-line;
 }
 
-/* Celebratory Bingo Line Popup */
+/* Bingo Line Popup */
 .bingo-popup {
   position: fixed;
   inset: 0;
@@ -732,8 +784,8 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 250;
-  background: rgba(31, 45, 42, 0.34);
-  backdrop-filter: blur(2px);
+  background: rgba(24, 36, 33, 0.34);
+  backdrop-filter: blur(3px);
   padding: 20px;
 }
 
@@ -743,11 +795,11 @@ body {
 
 .bingo-popup-card {
   background: #FFFFFF;
-  border: 3px solid var(--pink);
-  border-radius: 28px;
-  padding: 28px 32px;
+  border: 2.5px solid var(--rose);
+  border-radius: 30px;
+  padding: 30px 32px;
   text-align: center;
-  box-shadow: 0 20px 56px rgba(242, 100, 146, 0.25), 0 0 0 7px rgba(31, 181, 141, 0.14);
+  box-shadow: 0 24px 60px rgba(238, 96, 140, 0.24), 0 0 0 8px rgba(27, 178, 137, 0.14);
   animation: bingo-pop 0.34s cubic-bezier(0.18, 1.45, 0.35, 1);
   max-width: 320px;
   width: 100%;
@@ -762,22 +814,22 @@ body {
 .bingo-popup-emoji {
   font-size: 46px;
   line-height: 1;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .bingo-popup-title {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 38px;
-  line-height: 1.15;
-  color: var(--pink-dark);
+  line-height: 1.12;
+  color: var(--rose-deep);
 }
 
 .bingo-popup-sub {
-  margin: 8px 0 0;
+  margin: 9px 0 0;
   font-size: 15px;
-  font-weight: 600;
-  color: var(--mint-dark);
+  font-weight: 700;
+  color: var(--mint-deep);
 }
 
 /* Toast */
@@ -786,18 +838,18 @@ body {
   bottom: calc(28px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%) translateY(16px);
-  background: #1F2D2A;
+  background: var(--ink);
   color: #FFFFFF;
-  padding: 10px 18px;
+  padding: 11px 20px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 300;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 24px rgba(24, 36, 33, 0.22);
 }
 
 .toast.show {
@@ -810,26 +862,30 @@ body {
 <div id="confetti-layer" aria-hidden="true"></div>
 
 <main class="app">
-  <header class="board-header">
-    <div class="title-block">
-      <h1 class="board-title">어떤 동료가 있을까요?</h1>
-      <p class="board-subtitle">이름 쓰고 서명 모아서 빙고 완성하기</p>
-    </div>
-    <div class="score-rack">
-      <div class="score-pill">
-        <div class="score-num" id="checked-count">0/25</div>
-        <div class="score-label">채운 칸</div>
-      </div>
-      <div class="score-pill bingo-pill" id="bingo-pill">
-        <div class="score-num" id="bingo-count">0줄</div>
-        <div class="score-label">빙고</div>
-      </div>
-      <div class="score-pill total-pill">
-        <div class="score-num" id="total-score">0점</div>
-        <div class="score-label">점수</div>
-      </div>
-    </div>
+  <header class="hero">
+    <h1 class="board-title">어떤 동료가 있을까요?</h1>
+    <p class="board-subtitle">이름 쓰고 서명 모아서 빙고를 완성해 보세요</p>
   </header>
+
+  <section class="stats-card" aria-label="진행 현황">
+    <div class="stats-row">
+      <div class="stat-item is-count">
+        <div class="stat-num" id="checked-count">0/25</div>
+        <div class="stat-label">채운 칸</div>
+      </div>
+      <div class="stat-item is-bingo">
+        <div class="stat-num" id="bingo-count">0줄</div>
+        <div class="stat-label">빙고</div>
+      </div>
+      <div class="stat-item is-score">
+        <div class="stat-num" id="total-score">0점</div>
+        <div class="stat-label">총점</div>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </section>
 
   <div class="bingo-banner" id="bingo-banner" role="status"></div>
 
@@ -839,18 +895,28 @@ body {
 
   <div class="line-status" id="line-status"></div>
 
-  <div class="action-bar">
-    <button type="button" class="tray-btn" id="btn-shuffle">🔀 섞기</button>
-    <button type="button" class="tray-btn" id="btn-records">📝 기록</button>
-    <button type="button" class="tray-btn danger" id="btn-reset">🧹 초기화</button>
-  </div>
+  <nav class="action-bar" aria-label="빙고 도구">
+    <button type="button" class="tray-btn" id="btn-shuffle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+      <span>섞기</span>
+    </button>
+    <button type="button" class="tray-btn" id="btn-records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>기록</span>
+    </button>
+    <button type="button" class="tray-btn danger" id="btn-reset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      <span>초기화</span>
+    </button>
+  </nav>
 
-  <p class="hint-line">1칸당 +2점 · 빙고 1줄 보너스 +10점! 순서 섞어도 기록은 그대로 남아요.</p>
+  <p class="hint-line">1칸당 +2점 · 빙고 1줄 보너스 +10점 (만점 170점)</p>
 </main>
 
 <!-- Cell edit modal -->
 <div class="modal-backdrop" id="cell-modal" role="dialog" aria-modal="true" aria-labelledby="modal-prompt">
   <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="modal-top">
       <div>
         <span class="modal-badge" id="modal-pos">1번 칸</span>
@@ -865,21 +931,21 @@ body {
       class="text-input"
       type="text"
       maxlength="16"
-      placeholder="예: 민수, 지현"
+      placeholder="이름을 입력해 주세요"
       autocomplete="off"
     >
 
     <div class="sig-header">
       <span class="field-label">직접 서명 받기 (필수)</span>
       <div class="sig-tools">
-        <button type="button" class="pen-dot active" data-color="#1F2D2A" style="background:#1F2D2A;" aria-label="진한 먹색 펜"></button>
-        <button type="button" class="pen-dot" data-color="#138F6E" style="background:#138F6E;" aria-label="민트 펜"></button>
-        <button type="button" class="pen-dot" data-color="#D94878" style="background:#D94878;" aria-label="핑크 펜"></button>
-        <button type="button" class="sig-clear-btn" id="btn-clear-sig">서명 지우기</button>
+        <button type="button" class="pen-dot active" data-color="#222B29" style="background:#222B29;" aria-label="차콜 펜"></button>
+        <button type="button" class="pen-dot" data-color="#11896A" style="background:#11896A;" aria-label="민트 펜"></button>
+        <button type="button" class="pen-dot" data-color="#D33F70" style="background:#D33F70;" aria-label="로즈핑크 펜"></button>
+        <button type="button" class="sig-clear-btn" id="btn-clear-sig">지우기</button>
       </div>
     </div>
     <div class="sig-pad-wrap">
-      <canvas id="sig-canvas" width="640" height="296"></canvas>
+      <canvas id="sig-canvas" width="640" height="304"></canvas>
       <div class="sig-placeholder" id="sig-placeholder">여기에 손가락으로 서명해 주세요</div>
     </div>
 
@@ -895,17 +961,18 @@ body {
   <div class="bingo-popup-card">
     <div class="bingo-popup-emoji" id="bingo-popup-emoji">🎉</div>
     <h2 class="bingo-popup-title" id="bingo-popup-title">빙고 1줄!</h2>
-    <p class="bingo-popup-sub" id="bingo-popup-sub">축하해요! 계속 모아 봐요</p>
+    <p class="bingo-popup-sub" id="bingo-popup-sub">보너스 +10점!</p>
   </div>
 </div>
 
 <!-- Records modal -->
 <div class="modal-backdrop" id="records-modal" role="dialog" aria-modal="true" aria-labelledby="records-title">
   <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="modal-top">
       <div>
-        <span class="modal-badge" id="records-summary">0명 기록됨</span>
-        <h2 class="modal-prompt" id="records-title">지금까지 모은 동료들</h2>
+        <span class="modal-badge" id="records-summary">0점</span>
+        <h2 class="modal-prompt" id="records-title">지금까지 모은 기록</h2>
       </div>
       <button type="button" class="close-btn" id="records-modal-close" aria-label="닫기">×</button>
     </div>
@@ -919,6 +986,7 @@ body {
 <!-- Reset confirm modal -->
 <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
   <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="modal-top">
       <div>
         <span class="modal-badge">확인</span>
@@ -926,7 +994,7 @@ body {
       </div>
       <button type="button" class="close-btn" id="reset-modal-close" aria-label="닫기">×</button>
     </div>
-    <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-dim); line-height: 1.5;">
+    <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); line-height: 1.5;">
       입력한 이름과 서명이 모두 초기화돼요. 다시 되돌릴 수 없어요.
     </p>
     <div class="modal-actions">
@@ -977,7 +1045,6 @@ body {
 
   const DEFAULT_ORDER = Array.from({ length: 25 }, (_, i) => i);
 
-  // All 12 bingo lines (positions 0..24)
   const LINES = [
     [0, 1, 2, 3, 4],
     [5, 6, 7, 8, 9],
@@ -997,7 +1064,7 @@ body {
   const checkedCountEl = document.getElementById("checked-count");
   const bingoCountEl = document.getElementById("bingo-count");
   const totalScoreEl = document.getElementById("total-score");
-  const bingoPillEl = document.getElementById("bingo-pill");
+  const progressFillEl = document.getElementById("progress-fill");
   const bingoBannerEl = document.getElementById("bingo-banner");
   const lineStatusEl = document.getElementById("line-status");
   const confettiLayer = document.getElementById("confetti-layer");
@@ -1024,7 +1091,6 @@ body {
   const recordsModal = document.getElementById("records-modal");
   const recordsSummaryEl = document.getElementById("records-summary");
   const recordsBodyEl = document.getElementById("records-body");
-
   const resetModal = document.getElementById("reset-modal");
 
   let activePromptId = null;
@@ -1032,10 +1098,9 @@ body {
   let lastCheckedCount = 0;
   let toastTimer = null;
 
-  // Signature pad state
   let sigDrawing = false;
   let sigHasInk = false;
-  let sigColor = "#1F2D2A";
+  let sigColor = "#222B29";
   let lastX = 0;
   let lastY = 0;
 
@@ -1126,7 +1191,7 @@ body {
 
   colorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
-      sigColor = dot.getAttribute("data-color") || "#1F2D2A";
+      sigColor = dot.getAttribute("data-color") || "#222B29";
       colorDots.forEach((d) => d.classList.toggle("active", d === dot));
     });
   });
@@ -1136,7 +1201,7 @@ body {
     try {
       const tmp = document.createElement("canvas");
       tmp.width = 320;
-      tmp.height = 148;
+      tmp.height = 152;
       const tctx = tmp.getContext("2d");
       tctx.drawImage(sigCanvas, 0, 0, tmp.width, tmp.height);
       return tmp.toDataURL("image/png");
@@ -1154,7 +1219,7 @@ body {
     } else {
       bingoPopupEmojiEl.textContent = "🎉";
       bingoPopupTitleEl.textContent = "빙고 " + bingoCount + "줄!";
-      bingoPopupSubEl.textContent = "보너스 +" + bonusPoints + "점! · 총 " + totalScore + "점";
+      bingoPopupSubEl.textContent = "보너스 +" + bonusPoints + "점 · 총 " + totalScore + "점";
     }
     bingoPopupEl.classList.add("show");
     clearTimeout(popupTimer);
@@ -1224,12 +1289,12 @@ body {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.remove("show");
-    }, 1800);
+    }, 1900);
   }
 
   function launchConfetti() {
-    const colors = ["#1FB58D", "#F26492", "#7CE8B5", "#FF9EB9", "#FFE066"];
-    for (let i = 0; i < 36; i++) {
+    const colors = ["#1BB289", "#EE608C", "#64D9B6", "#FFA2BE", "#F8C257"];
+    for (let i = 0; i < 40; i++) {
       const piece = document.createElement("div");
       piece.className = "confetti-piece";
       piece.style.left = Math.random() * 100 + "vw";
@@ -1285,13 +1350,13 @@ body {
     checkedCountEl.textContent = checkedCount + "/25";
     bingoCountEl.textContent = bingoCount + "줄";
     totalScoreEl.textContent = totalScore + "점";
-    bingoPillEl.classList.toggle("bingo-active", bingoCount > 0);
+    progressFillEl.style.width = Math.round((checkedCount / 25) * 100) + "%";
 
     if (checkedCount === 25) {
       bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 · 총 " + totalScore + "점!";
       bingoBannerEl.classList.add("show");
     } else if (bingoCount > 0) {
-      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성! · 현재 " + totalScore + "점";
+      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성 · 현재 " + totalScore + "점";
       bingoBannerEl.classList.add("show");
     } else {
       bingoBannerEl.classList.remove("show");
@@ -1321,7 +1386,6 @@ body {
       if (st && st.done) {
         cell.classList.add("done");
         if (st.sig) {
-          cell.classList.add("has-sig");
           const sigImg = document.createElement("img");
           sigImg.className = "cell-sig";
           sigImg.alt = (st.name || "동료") + " 서명";
@@ -1403,7 +1467,6 @@ body {
   }
 
   friendInput.addEventListener("input", updateSaveBtnState);
-
   btnSaveCell.addEventListener("click", saveCurrentCell);
   btnUnmark.addEventListener("click", () => {
     if (activePromptId === null) return;
@@ -1424,7 +1487,6 @@ body {
     if (e.target === cellModal) closeCellModal();
   });
 
-  // Shuffle
   document.getElementById("btn-shuffle").addEventListener("click", () => {
     const order = loadOrder();
     for (let i = order.length - 1; i > 0; i--) {
@@ -1438,7 +1500,6 @@ body {
     showToast("빙고판 순서를 섞었어요!");
   });
 
-  // Records modal
   function openRecordsModal() {
     const items = [];
     for (let id = 0; id < 25; id++) {
@@ -1501,7 +1562,6 @@ body {
     if (e.target === recordsModal) closeRecordsModal();
   });
 
-  // Reset modal
   function closeResetModal() {
     resetModal.classList.remove("open");
   }
