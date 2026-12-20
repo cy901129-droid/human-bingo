@@ -633,6 +633,10 @@ body {
   box-shadow: 0 4px 12px rgba(31, 181, 141, 0.28);
 }
 
+.btn-primary.incomplete {
+  opacity: 0.62;
+}
+
 .btn-secondary {
   background: var(--surface-soft);
   color: var(--ink);
@@ -844,7 +848,7 @@ body {
       <button type="button" class="close-btn" id="cell-modal-close" aria-label="닫기">×</button>
     </div>
 
-    <label class="field-label" for="friend-name-input">해당하는 동료 이름</label>
+    <label class="field-label" for="friend-name-input">해당하는 동료 이름 (필수)</label>
     <input
       id="friend-name-input"
       class="text-input"
@@ -855,7 +859,7 @@ body {
     >
 
     <div class="sig-header">
-      <span class="field-label">직접 서명 받기</span>
+      <span class="field-label">직접 서명 받기 (필수)</span>
       <div class="sig-tools">
         <button type="button" class="pen-dot active" data-color="#1F2D2A" style="background:#1F2D2A;" aria-label="진한 먹색 펜"></button>
         <button type="button" class="pen-dot" data-color="#138F6E" style="background:#138F6E;" aria-label="민트 펜"></button>
@@ -1031,10 +1035,16 @@ body {
     sigCtx.strokeStyle = sigColor;
   }
 
+  function updateSaveBtnState() {
+    const hasName = friendInput.value.trim().length > 0;
+    btnSaveCell.classList.toggle("incomplete", !(hasName && sigHasInk));
+  }
+
   function clearSigPad() {
     sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
     sigHasInk = false;
     sigPlaceholder.classList.remove("hidden");
+    updateSaveBtnState();
   }
 
   function loadSigIntoPad(dataUrl) {
@@ -1045,6 +1055,7 @@ body {
       sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height);
       sigHasInk = true;
       sigPlaceholder.classList.add("hidden");
+      updateSaveBtnState();
     };
     img.src = dataUrl;
   }
@@ -1073,6 +1084,7 @@ body {
     sigCtx.stroke();
     sigHasInk = true;
     sigPlaceholder.classList.add("hidden");
+    updateSaveBtnState();
   });
 
   sigCanvas.addEventListener("pointermove", (e) => {
@@ -1347,6 +1359,7 @@ body {
     loadSigIntoPad((st && st.sig) ? st.sig : "");
     btnUnmark.style.display = (st && st.done) ? "block" : "none";
     btnSaveCell.textContent = (st && st.done) ? "수정하기" : "저장하기";
+    updateSaveBtnState();
     cellModal.classList.add("open");
   }
 
@@ -1360,17 +1373,25 @@ body {
     const name = friendInput.value.trim();
     const sig = exportSignatureDataUrl();
     if (!name && !sig) {
-      showToast("이름과 서명을 입력해 주세요!");
+      showToast("동료 이름과 서명을 모두 입력해 주세요!");
+      friendInput.focus();
+      return;
+    }
+    if (!name) {
+      showToast("동료 이름을 입력해 주세요!");
+      friendInput.focus();
       return;
     }
     if (!sig) {
-      showToast("서명도 한 번 쓱 그려 주세요!");
+      showToast("서명도 직접 그려 주세요!");
       return;
     }
     saveCell(activePromptId, name, sig);
     closeCellModal();
     render(true);
   }
+
+  friendInput.addEventListener("input", updateSaveBtnState);
 
   btnSaveCell.addEventListener("click", saveCurrentCell);
   btnUnmark.addEventListener("click", () => {
