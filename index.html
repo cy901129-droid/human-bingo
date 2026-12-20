@@ -393,7 +393,7 @@ body {
   padding: 7px;
   box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -896,10 +896,6 @@ body {
   <div class="line-status" id="line-status"></div>
 
   <nav class="action-bar" aria-label="빙고 도구">
-    <button type="button" class="tray-btn" id="btn-shuffle">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-      <span>섞기</span>
-    </button>
     <button type="button" class="tray-btn" id="btn-records">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       <span>기록</span>
@@ -937,12 +933,7 @@ body {
 
     <div class="sig-header">
       <span class="field-label">직접 서명 받기 (필수)</span>
-      <div class="sig-tools">
-        <button type="button" class="pen-dot active" data-color="#222B29" style="background:#222B29;" aria-label="차콜 펜"></button>
-        <button type="button" class="pen-dot" data-color="#11896A" style="background:#11896A;" aria-label="민트 펜"></button>
-        <button type="button" class="pen-dot" data-color="#D33F70" style="background:#D33F70;" aria-label="로즈핑크 펜"></button>
-        <button type="button" class="sig-clear-btn" id="btn-clear-sig">지우기</button>
-      </div>
+      <button type="button" class="sig-clear-btn" id="btn-clear-sig">지우기</button>
     </div>
     <div class="sig-pad-wrap">
       <canvas id="sig-canvas" width="640" height="304"></canvas>
@@ -1078,7 +1069,6 @@ body {
   const sigCtx = sigCanvas.getContext("2d");
   const sigPlaceholder = document.getElementById("sig-placeholder");
   const btnClearSig = document.getElementById("btn-clear-sig");
-  const colorDots = Array.from(document.querySelectorAll(".pen-dot"));
   const btnUnmark = document.getElementById("btn-unmark");
   const btnSaveCell = document.getElementById("btn-save-cell");
 
@@ -1188,13 +1178,6 @@ body {
   sigCanvas.addEventListener("pointercancel", stopDrawing);
 
   btnClearSig.addEventListener("click", clearSigPad);
-
-  colorDots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      sigColor = dot.getAttribute("data-color") || "#222B29";
-      colorDots.forEach((d) => d.classList.toggle("active", d === dot));
-    });
-  });
 
   function exportSignatureDataUrl() {
     if (!sigHasInk) return "";
@@ -1485,19 +1468,6 @@ body {
   document.getElementById("cell-modal-close").addEventListener("click", closeCellModal);
   cellModal.addEventListener("click", (e) => {
     if (e.target === cellModal) closeCellModal();
-  });
-
-  document.getElementById("btn-shuffle").addEventListener("click", () => {
-    const order = loadOrder();
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = order[i];
-      order[i] = order[j];
-      order[j] = tmp;
-    }
-    saveOrder(order);
-    render(false);
-    showToast("빙고판 순서를 섞었어요!");
   });
 
   function openRecordsModal() {
