@@ -3,43 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>인간빙고</title>
+<title>어떤 동료가 있을까요?</title>
 <style>
-/*
-  Design Exploration (own-look):
-  1. School chalkboard with white & yellow chalk grid and pink/coral stamps (deep chalkboard green #1D4435)
-  2. Vintage bingo hall ticket booth with perforated numbered balls (warm mustard & crimson)
-  3. Classroom sticker-book mat with glossy foil stickers (sky blue & sunshine yellow)
-
-  Chosen look: School chalkboard (#1D4435).
-  Why: The prompts in the photo ("등교시간", "전학", "초등학교 때 여자담임쌤", "학원 2개") have an unmistakable
-  school/icebreaker vibe. A deep green chalkboard with wooden tray bottom, crisp chalk lines, bold yellow/coral
-  hand-stamped circles, and high-contrast chalk-white lettering feels playful, nostalgic, and super legible
-  in a busy classroom or gathering.
-  Ground: Deep green chalkboard (#1B3F31 -> #23503F subtle vignette + fine chalk dust speckles).
-  Layout: One compact scoreboard header, edge-to-edge 5x5 chalk bingo grid directly on the board,
-  wooden chalk tray at the bottom holding quick actions (섞기, 기록, 초기화).
-*/
-
 :root {
-  --board-dark: #163529;
-  --board-mid: #1F4939;
-  --board-light: #265945;
-  --chalk-white: #F6F7F2;
-  --chalk-dim: rgba(246, 247, 242, 0.72);
-  --chalk-line: rgba(246, 247, 242, 0.42);
-  --chalk-yellow: #FFE066;
-  --chalk-yellow-soft: rgba(255, 224, 102, 0.18);
-  --chalk-coral: #FF7B72;
-  --chalk-coral-soft: rgba(255, 123, 114, 0.22);
-  --chalk-mint: #7CE8B5;
-  --chalk-sky: #85D4FF;
-  --wood-top: #B88454;
-  --wood-mid: #8C5E36;
-  --wood-dark: #5C3B1E;
-  --sheet-bg: #18392C;
-  --sheet-surface: #214B3B;
-  --sheet-border: rgba(246, 247, 242, 0.22);
+  --bg-top: #FFFFFF;
+  --bg-mint: #EBFBF5;
+  --bg-pink: #FFF1F5;
+  --surface: #FFFFFF;
+  --surface-soft: #F5FCF9;
+  --ink: #1F2D2A;
+  --ink-dim: #566B66;
+  --mint: #1FB58D;
+  --mint-dark: #138F6E;
+  --mint-soft: #E3F9F1;
+  --mint-border: #B5EBD8;
+  --pink: #F26492;
+  --pink-dark: #D94878;
+  --pink-soft: #FFF0F5;
+  --pink-border: #FFC2D5;
+  --shadow-sm: 0 2px 8px rgba(31, 181, 141, 0.08);
+  --shadow-md: 0 8px 24px rgba(31, 45, 42, 0.08);
+  --shadow-lg: 0 18px 44px rgba(31, 45, 42, 0.16);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -52,24 +36,23 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--board-dark);
-  color: var(--chalk-white);
+  background: var(--bg-top);
+  color: var(--ink);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   overflow-x: hidden;
 }
 
 body {
-  background-color: var(--board-mid);
-  background-image:
-    radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
-    radial-gradient(ellipse at 78% 75%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
-  background-size: 100% 100%, 100% 100%, 18px 18px;
+  background:
+    radial-gradient(ellipse at 10% 5%, var(--bg-mint) 0%, transparent 52%),
+    radial-gradient(ellipse at 92% 18%, var(--bg-pink) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 95%, #F2FCF8 0%, transparent 60%),
+    #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
-  padding-bottom: calc(18px + var(--safe-bottom));
+  padding-bottom: calc(20px + var(--safe-bottom));
 }
 
 /* Confetti layer */
@@ -86,7 +69,7 @@ body {
   top: -16px;
   width: 9px;
   height: 14px;
-  border-radius: 2px;
+  border-radius: 3px;
   opacity: 0.95;
   animation: confetti-fall 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
@@ -112,83 +95,85 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 14px 10px 0;
+  padding: 16px 12px 0;
   gap: 12px;
 }
 
-/* Chalkboard header */
+/* Header */
 .board-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
-  padding: 2px 4px 8px;
-  border-bottom: 2px dashed var(--chalk-line);
+  padding: 4px 2px 10px;
+  border-bottom: 2px dashed var(--mint-border);
 }
 
 .title-block {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 .board-title {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  color: var(--chalk-white);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: clamp(22px, 5.8vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: keep-all;
 }
 
 .board-subtitle {
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 15px;
-  color: var(--chalk-dim);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-dim);
   margin: 0;
 }
 
 .score-rack {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .score-pill {
-  background: rgba(0, 0, 0, 0.22);
-  border: 1.5px solid var(--chalk-line);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--mint-border);
+  border-radius: 14px;
   padding: 6px 10px;
-  min-width: 66px;
+  min-width: 64px;
   text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.score-pill.bingo-pill {
+  border-color: var(--pink-border);
 }
 
 .score-pill.bingo-active {
-  border-color: var(--chalk-yellow);
-  background: rgba(255, 224, 102, 0.16);
+  border-color: var(--pink);
+  background: var(--pink-soft);
 }
 
 .score-num {
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.1;
-  color: var(--chalk-yellow);
+  color: var(--mint-dark);
   font-variant-numeric: tabular-nums;
 }
 
-.score-pill:first-child .score-num {
-  color: var(--chalk-mint);
+.score-pill.bingo-pill .score-num {
+  color: var(--pink-dark);
 }
 
 .score-label {
   font-size: 11px;
   font-weight: 600;
-  color: var(--chalk-dim);
+  color: var(--ink-dim);
   margin-top: 1px;
 }
 
@@ -198,13 +183,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: rgba(255, 224, 102, 0.18);
-  border: 1.5px solid var(--chalk-yellow);
-  border-radius: 12px;
-  padding: 8px 12px;
+  background: linear-gradient(90deg, var(--mint-soft) 0%, var(--pink-soft) 100%);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 14px;
+  padding: 9px 14px;
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 16px;
-  color: var(--chalk-yellow);
+  color: var(--pink-dark);
+  box-shadow: var(--shadow-sm);
   animation: pop-in 0.28s ease-out;
 }
 
@@ -213,8 +199,8 @@ body {
 }
 
 @keyframes pop-in {
-  0% { transform: scale(0.92); opacity: 0; }
-  70% { transform: scale(1.03); opacity: 1; }
+  0% { transform: scale(0.94); opacity: 0; }
+  70% { transform: scale(1.02); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 
@@ -222,17 +208,17 @@ body {
 .board-frame {
   position: relative;
   width: 100%;
-  background: rgba(0, 0, 0, 0.12);
-  border: 2px solid rgba(246, 247, 242, 0.55);
-  border-radius: 10px;
-  padding: 5px;
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22);
+  background: var(--surface);
+  border: 2px solid var(--mint-border);
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: var(--shadow-md);
 }
 
 .bingo-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  gap: 5px;
   width: 100%;
 }
 
@@ -244,65 +230,32 @@ body {
   justify-content: center;
   text-align: center;
   min-width: 0;
-  min-height: 82px;
+  min-height: 86px;
   padding: 6px 3px 5px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1.5px solid rgba(246, 247, 242, 0.26);
-  border-radius: 7px;
-  color: var(--chalk-white);
+  background: #FAFDFC;
+  border: 1.5px solid #DCF3EB;
+  border-radius: 12px;
+  color: var(--ink);
   font-family: inherit;
   cursor: pointer;
   user-select: none;
   overflow: hidden;
-  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .cell:active {
   transform: scale(0.94);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--mint-soft);
 }
 
 .cell-text {
-  font-size: clamp(10.5px, 2.75vw, 13.5px);
+  font-size: clamp(10.2px, 2.65vw, 13px);
   font-weight: 600;
   line-height: 1.24;
   word-break: keep-all;
   overflow-wrap: anywhere;
   position: relative;
   z-index: 2;
-  transition: opacity 0.15s ease;
-}
-
-.cell-name {
-  margin-top: 4px;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: clamp(11px, 2.8vw, 14px);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--chalk-yellow);
-  background: rgba(22, 53, 41, 0.85);
-  padding: 1px 5px;
-  border-radius: 999px;
-  max-width: 96%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  position: relative;
-  z-index: 3;
-}
-
-/* Completed chalk stamp ring */
-.cell.done {
-  background: rgba(255, 123, 114, 0.18);
-  border-color: var(--chalk-coral);
-  justify-content: flex-start;
-  padding-top: 5px;
-}
-
-.cell.done .cell-text {
-  color: rgba(255, 244, 240, 0.88);
-  font-size: clamp(9.5px, 2.35vw, 12px);
-  line-height: 1.18;
 }
 
 .cell-sig {
@@ -313,72 +266,96 @@ body {
   position: relative;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.cell-name {
+  margin-top: 3px;
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: clamp(10.5px, 2.6vw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--pink-dark);
+  background: #FFFFFF;
+  border: 1px solid var(--pink-border);
+  padding: 1px 6px;
+  border-radius: 999px;
+  max-width: 96%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+  z-index: 3;
+}
+
+/* Completed signed cell (soft pink) */
+.cell.done {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  justify-content: flex-start;
+  padding-top: 5px;
+  box-shadow: inset 0 0 0 1px rgba(242, 100, 146, 0.12);
+}
+
+.cell.done .cell-text {
+  color: #5A3544;
+  font-size: clamp(9.2px, 2.25vw, 11.5px);
+  line-height: 1.18;
 }
 
 .cell.done.has-sig .cell-name {
   margin-top: 2px;
-  font-size: clamp(10px, 2.4vw, 12.5px);
+  font-size: clamp(9.8px, 2.35vw, 12px);
 }
 
-.cell.done::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 2.5px solid rgba(255, 123, 114, 0.72);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  animation: stamp-ring 0.24s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-
-@keyframes stamp-ring {
-  0% { transform: scale(1.45); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-.cell.done.stamp-only::before {
-  content: "✓";
-  position: absolute;
-  top: 2px;
-  right: 4px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--chalk-yellow);
-  z-index: 3;
-}
-
-/* Cell that is part of a completed bingo line */
+/* Cell that is part of a completed bingo line (fresh mint highlight) */
 .cell.in-bingo {
-  background: rgba(255, 224, 102, 0.24);
-  border-color: var(--chalk-yellow);
-  box-shadow: 0 0 0 1px rgba(255, 224, 102, 0.45), inset 0 0 10px rgba(255, 224, 102, 0.18);
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  box-shadow: 0 0 0 1.5px rgba(31, 181, 141, 0.35), inset 0 0 10px rgba(31, 181, 141, 0.1);
 }
 
-.cell.in-bingo::after {
-  border-color: rgba(255, 224, 102, 0.92);
+.cell.in-bingo .cell-text {
+  color: #144A3B;
 }
 
 .cell.in-bingo .cell-name {
-  color: #1A3327;
-  background: var(--chalk-yellow);
+  color: #FFFFFF;
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
 }
 
-/* Hint strip */
-.hint-line {
-  text-align: center;
-  font-size: 13px;
-  color: var(--chalk-dim);
-  padding: 2px 6px 0;
+/* Line progress chips */
+.line-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 2px 0;
 }
 
-/* Wooden chalk tray with controls */
-.chalk-tray {
-  margin-top: 2px;
-  background: linear-gradient(180deg, var(--wood-top) 0%, var(--wood-mid) 45%, var(--wood-dark) 100%);
-  border-radius: 12px;
-  padding: 10px 10px 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 2px 1px rgba(255, 255, 255, 0.25);
+.progress-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-dim);
+  background: var(--surface);
+  border: 1px solid var(--mint-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-note strong {
+  color: var(--pink-dark);
+  font-weight: 700;
+}
+
+/* Bottom control bar */
+.action-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--mint-border);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
@@ -386,12 +363,12 @@ body {
 
 .tray-btn {
   appearance: none;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
+  border: 1.5px solid var(--mint-border);
+  border-radius: 12px;
   min-height: 44px;
   padding: 8px 6px;
-  background: rgba(27, 63, 49, 0.92);
-  color: var(--chalk-white);
+  background: var(--surface-soft);
+  color: var(--mint-dark);
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 15px;
   display: flex;
@@ -404,42 +381,29 @@ body {
 
 .tray-btn:active {
   transform: scale(0.95);
-  background: rgba(22, 53, 41, 1);
+  background: var(--mint-soft);
 }
 
 .tray-btn.danger {
-  color: #FFD1CC;
-  border-color: rgba(255, 123, 114, 0.45);
+  color: var(--pink-dark);
+  background: var(--pink-soft);
+  border-color: var(--pink-border);
 }
 
-/* Line progress chips */
-.line-status {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  padding: 4px 2px 6px;
-}
-
-.progress-note {
+.hint-line {
+  text-align: center;
   font-size: 12.5px;
-  color: var(--chalk-dim);
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(246, 247, 242, 0.18);
-  border-radius: 999px;
-  padding: 4px 10px;
-}
-
-.progress-note strong {
-  color: var(--chalk-yellow);
-  font-weight: 700;
+  color: var(--ink-dim);
+  padding: 0 6px;
+  margin: 2px 0 0;
 }
 
 /* Bottom Sheet / Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 22, 17, 0.68);
+  background: rgba(31, 45, 42, 0.36);
+  backdrop-filter: blur(2px);
   display: none;
   align-items: flex-end;
   justify-content: center;
@@ -454,13 +418,13 @@ body {
 .modal-sheet {
   width: 100%;
   max-width: 480px;
-  background: var(--sheet-bg);
-  border: 2px solid var(--chalk-line);
-  border-radius: 20px;
+  background: var(--surface);
+  border: 2px solid var(--mint-border);
+  border-radius: 24px;
   padding: 18px 18px 16px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-lg);
   animation: sheet-up 0.2s ease-out;
-  max-height: 85dvh;
+  max-height: 88dvh;
   overflow-y: auto;
 }
 
@@ -481,28 +445,31 @@ body {
   display: inline-block;
   font-size: 12px;
   font-weight: 700;
-  color: var(--chalk-mint);
-  margin-bottom: 4px;
+  color: var(--mint-dark);
+  background: var(--mint-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
 }
 
 .modal-prompt {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 21px;
-  line-height: 1.3;
-  color: var(--chalk-white);
+  font-size: 20px;
+  line-height: 1.32;
+  color: var(--ink);
   word-break: keep-all;
 }
 
 .close-btn {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1.5px solid var(--sheet-border);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--chalk-white);
-  font-size: 18px;
+  border: 1.5px solid var(--mint-border);
+  background: var(--surface-soft);
+  color: var(--ink-dim);
+  font-size: 19px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -516,8 +483,8 @@ body {
 .field-label {
   display: block;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--chalk-dim);
+  font-weight: 700;
+  color: var(--ink);
   margin: 8px 0 6px;
 }
 
@@ -525,9 +492,9 @@ body {
   width: 100%;
   min-height: 46px;
   border-radius: 12px;
-  border: 1.5px solid var(--sheet-border);
-  background: var(--sheet-surface);
-  color: var(--chalk-white);
+  border: 1.5px solid var(--mint-border);
+  background: var(--surface-soft);
+  color: var(--ink);
   font-size: 16px;
   font-family: inherit;
   padding: 10px 14px;
@@ -535,49 +502,12 @@ body {
 }
 
 .text-input::placeholder {
-  color: rgba(246, 247, 242, 0.45);
+  color: #8CA29C;
 }
 
 .text-input:focus {
-  border-color: var(--chalk-yellow);
-}
-
-.modal-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.btn-primary, .btn-secondary, .btn-danger {
-  flex: 1;
-  min-height: 46px;
-  border-radius: 12px;
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 16px;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: transform 0.1s ease;
-}
-
-.btn-primary:active, .btn-secondary:active, .btn-danger:active {
-  transform: scale(0.96);
-}
-
-.btn-primary {
-  background: var(--chalk-yellow);
-  color: #1A3327;
-}
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--chalk-white);
-  border-color: var(--sheet-border);
-}
-
-.btn-danger {
-  background: rgba(255, 123, 114, 0.22);
-  color: #FFD1CC;
-  border-color: rgba(255, 123, 114, 0.55);
+  border-color: var(--mint);
+  background: #FFFFFF;
 }
 
 /* Signature pad */
@@ -586,7 +516,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 12px 0 6px;
+  margin: 14px 0 6px;
 }
 
 .sig-header .field-label {
@@ -599,32 +529,32 @@ body {
   gap: 6px;
 }
 
-.chalk-dot {
+.pen-dot {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px #CBD5E1;
   cursor: pointer;
   padding: 0;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.chalk-dot.active {
-  border-color: #FFFFFF;
+.pen-dot.active {
   transform: scale(1.16);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 2.5px var(--mint);
 }
 
 .sig-clear-btn {
   appearance: none;
-  border: 1px solid var(--sheet-border);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--chalk-dim);
+  border: 1px solid var(--pink-border);
+  background: var(--pink-soft);
+  color: var(--pink-dark);
   border-radius: 8px;
   padding: 4px 9px;
   font-size: 12px;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -635,10 +565,10 @@ body {
 .sig-pad-wrap {
   position: relative;
   width: 100%;
-  height: 140px;
-  border-radius: 14px;
-  border: 2px dashed rgba(246, 247, 242, 0.38);
-  background: #122D23;
+  height: 148px;
+  border-radius: 16px;
+  border: 2px dashed var(--mint-border);
+  background: #F8FEFC;
   overflow: hidden;
   touch-action: none;
 }
@@ -659,12 +589,51 @@ body {
   justify-content: center;
   pointer-events: none;
   font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 17px;
-  color: rgba(246, 247, 242, 0.32);
+  font-size: 18px;
+  color: #93B5AB;
 }
 
 .sig-placeholder.hidden {
   display: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-primary, .btn-secondary, .btn-danger {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 14px;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.1s ease;
+}
+
+.btn-primary:active, .btn-secondary:active, .btn-danger:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--mint) 0%, #37C8A0 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(31, 181, 141, 0.28);
+}
+
+.btn-secondary {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-color: var(--mint-border);
+}
+
+.btn-danger {
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  border-color: var(--pink-border);
 }
 
 /* Record list */
@@ -676,9 +645,9 @@ body {
 }
 
 .record-item {
-  background: var(--sheet-surface);
-  border: 1px solid var(--sheet-border);
-  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--mint-border);
+  border-radius: 14px;
   padding: 10px 12px;
   display: flex;
   align-items: center;
@@ -688,8 +657,8 @@ body {
 
 .record-q {
   font-size: 13.5px;
-  color: var(--chalk-white);
-  line-height: 1.3;
+  color: var(--ink);
+  line-height: 1.32;
   word-break: keep-all;
 }
 
@@ -705,20 +674,30 @@ body {
   font-family: "Gaegu", "Pretendard", sans-serif;
   font-size: 16px;
   font-weight: 700;
-  color: var(--chalk-yellow);
-  background: rgba(255, 224, 102, 0.14);
-  padding: 2px 9px;
+  color: var(--pink-dark);
+  background: var(--pink-soft);
+  border: 1px solid var(--pink-border);
+  padding: 1px 9px;
   border-radius: 999px;
 }
 
 .record-sig {
-  width: 84px;
+  width: 86px;
   height: 32px;
   object-fit: contain;
-  background: #122D23;
-  border: 1px solid rgba(246, 247, 242, 0.22);
+  background: #FFFFFF;
+  border: 1px solid var(--mint-border);
   border-radius: 8px;
   padding: 2px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
 }
 
 /* Celebratory Bingo Line Popup */
@@ -729,7 +708,8 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 250;
-  background: rgba(8, 22, 17, 0.45);
+  background: rgba(31, 45, 42, 0.34);
+  backdrop-filter: blur(2px);
   padding: 20px;
 }
 
@@ -738,19 +718,19 @@ body {
 }
 
 .bingo-popup-card {
-  background: linear-gradient(160deg, #1E4A39 0%, #132F24 100%);
-  border: 3px solid var(--chalk-yellow);
-  border-radius: 26px;
-  padding: 26px 32px;
+  background: #FFFFFF;
+  border: 3px solid var(--pink);
+  border-radius: 28px;
+  padding: 28px 32px;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(255, 224, 102, 0.18);
+  box-shadow: 0 20px 56px rgba(242, 100, 146, 0.25), 0 0 0 7px rgba(31, 181, 141, 0.14);
   animation: bingo-pop 0.34s cubic-bezier(0.18, 1.45, 0.35, 1);
   max-width: 320px;
   width: 100%;
 }
 
 @keyframes bingo-pop {
-  0% { transform: scale(0.65); opacity: 0; }
+  0% { transform: scale(0.68); opacity: 0; }
   70% { transform: scale(1.06); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
@@ -766,35 +746,25 @@ body {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 38px;
   line-height: 1.15;
-  color: var(--chalk-yellow);
-  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.32);
+  color: var(--pink-dark);
 }
 
 .bingo-popup-sub {
   margin: 8px 0 0;
-  font-family: "Gaegu", "Pretendard", sans-serif;
-  font-size: 19px;
-  color: var(--chalk-white);
-}
-
-.empty-state {
-  text-align: center;
-  padding: 24px 12px;
-  color: var(--chalk-dim);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mint-dark);
 }
 
 /* Toast */
 .toast {
   position: fixed;
-  bottom: calc(26px + var(--safe-bottom));
+  bottom: calc(28px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%) translateY(16px);
-  background: #10241C;
-  border: 1.5px solid var(--chalk-yellow);
-  color: var(--chalk-white);
-  padding: 10px 16px;
+  background: #1F2D2A;
+  color: #FFFFFF;
+  padding: 10px 18px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
@@ -803,36 +773,12 @@ body {
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 300;
   white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-/* Wider screens */
-@media (min-width: 560px) {
-  .app {
-    padding: 22px 18px 0;
-    gap: 14px;
-  }
-  .board-title {
-    font-size: 32px;
-  }
-  .bingo-grid {
-    gap: 7px;
-  }
-  .cell {
-    min-height: 98px;
-    padding: 8px 6px;
-    border-radius: 10px;
-  }
-  .cell-text {
-    font-size: 14px;
-  }
-  .modal-backdrop {
-    align-items: center;
-  }
 }
 </style>
 </head>
@@ -842,45 +788,36 @@ body {
 <main class="app">
   <header class="board-header">
     <div class="title-block">
-      <h1 class="board-title">인간빙고</h1>
-      <p class="board-subtitle">칸을 눌러 친구 이름을 적어보세요</p>
+      <h1 class="board-title">어떤 동료가 있을까요?</h1>
+      <p class="board-subtitle">이름 쓰고 서명 모아서 빙고 완성하기</p>
     </div>
     <div class="score-rack">
       <div class="score-pill">
         <div class="score-num" id="checked-count">0/25</div>
         <div class="score-label">채운 칸</div>
       </div>
-      <div class="score-pill" id="bingo-pill">
+      <div class="score-pill bingo-pill" id="bingo-pill">
         <div class="score-num" id="bingo-count">0줄</div>
         <div class="score-label">빙고</div>
       </div>
     </div>
   </header>
 
-  <div class="bingo-banner" id="bingo-banner" role="status" aria-live="polite"></div>
+  <div class="bingo-banner" id="bingo-banner" role="status"></div>
 
-  <section class="board-frame" aria-label="5×5 인간빙고 판">
+  <div class="board-frame">
     <div class="bingo-grid" id="bingo-grid"></div>
-  </section>
+  </div>
 
   <div class="line-status" id="line-status"></div>
 
-  <div class="chalk-tray" role="group" aria-label="빙고 도구">
-    <button type="button" class="tray-btn" id="btn-shuffle">
-      <svg class="glyph" width="17" height="17" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
-      <span>순서 섞기</span>
-    </button>
-    <button type="button" class="tray-btn" id="btn-records">
-      <svg class="glyph" width="17" height="17" aria-hidden="true"><use href="#glyph-list"></use></svg>
-      <span>기록 보기</span>
-    </button>
-    <button type="button" class="tray-btn danger" id="btn-reset">
-      <svg class="glyph" width="17" height="17" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
-      <span>초기화</span>
-    </button>
+  <div class="action-bar">
+    <button type="button" class="tray-btn" id="btn-shuffle">🔀 섞기</button>
+    <button type="button" class="tray-btn" id="btn-records">📝 기록</button>
+    <button type="button" class="tray-btn danger" id="btn-reset">🧹 초기화</button>
   </div>
 
-  <p class="hint-line">체크한 내용은 자동으로 저장돼요. 순서를 섞어도 친구 기록은 그대로 유지돼요!</p>
+  <p class="hint-line">체크한 이름과 서명은 자동 저장돼요. 순서를 섞어도 기록은 그대로 남아요!</p>
 </main>
 
 <!-- Cell edit modal -->
@@ -894,7 +831,7 @@ body {
       <button type="button" class="close-btn" id="cell-modal-close" aria-label="닫기">×</button>
     </div>
 
-    <label class="field-label" for="friend-name-input">해당하는 친구 이름</label>
+    <label class="field-label" for="friend-name-input">해당하는 동료 이름</label>
     <input
       id="friend-name-input"
       class="text-input"
@@ -907,20 +844,19 @@ body {
     <div class="sig-header">
       <span class="field-label">직접 서명 받기</span>
       <div class="sig-tools">
-        <button type="button" class="chalk-dot active" data-color="#FFE066" style="background:#FFE066;" aria-label="노랑 분필"></button>
-        <button type="button" class="chalk-dot" data-color="#F6F7F2" style="background:#F6F7F2;" aria-label="흰색 분필"></button>
-        <button type="button" class="chalk-dot" data-color="#FF7B72" style="background:#FF7B72;" aria-label="분홍 분필"></button>
+        <button type="button" class="pen-dot active" data-color="#1F2D2A" style="background:#1F2D2A;" aria-label="진한 먹색 펜"></button>
+        <button type="button" class="pen-dot" data-color="#138F6E" style="background:#138F6E;" aria-label="민트 펜"></button>
+        <button type="button" class="pen-dot" data-color="#D94878" style="background:#D94878;" aria-label="핑크 펜"></button>
         <button type="button" class="sig-clear-btn" id="btn-clear-sig">서명 지우기</button>
       </div>
     </div>
     <div class="sig-pad-wrap">
-      <canvas id="sig-canvas" width="640" height="280"></canvas>
+      <canvas id="sig-canvas" width="640" height="296"></canvas>
       <div class="sig-placeholder" id="sig-placeholder">여기에 손가락으로 서명해 주세요</div>
     </div>
 
     <div class="modal-actions">
       <button type="button" class="btn-danger" id="btn-unmark" style="display:none;">칸 비우기</button>
-      <button type="button" class="btn-secondary" id="btn-quick-check">서명 없이 체크</button>
       <button type="button" class="btn-primary" id="btn-save-cell">저장하기</button>
     </div>
   </div>
@@ -941,7 +877,7 @@ body {
     <div class="modal-top">
       <div>
         <span class="modal-badge" id="records-summary">0명 기록됨</span>
-        <h2 class="modal-prompt" id="records-title">지금까지 모은 친구들</h2>
+        <h2 class="modal-prompt" id="records-title">지금까지 모은 동료들</h2>
       </div>
       <button type="button" class="close-btn" id="records-modal-close" aria-label="닫기">×</button>
     </div>
@@ -958,12 +894,12 @@ body {
     <div class="modal-top">
       <div>
         <span class="modal-badge">확인</span>
-        <h2 class="modal-prompt" id="reset-title">체크한 내용을 모두 지울까요?</h2>
+        <h2 class="modal-prompt" id="reset-title">모은 기록을 모두 지울까요?</h2>
       </div>
       <button type="button" class="close-btn" id="reset-modal-close" aria-label="닫기">×</button>
     </div>
-    <p style="margin: 0 0 12px; font-size: 14px; color: var(--chalk-dim); line-height: 1.5;">
-      찍어 둔 도장과 친구 이름이 모두 초기화돼요. 다시 되돌릴 수 없어요.
+    <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-dim); line-height: 1.5;">
+      입력한 이름과 서명이 모두 초기화돼요. 다시 되돌릴 수 없어요.
     </p>
     <div class="modal-actions">
       <button type="button" class="btn-secondary" id="reset-cancel">취소</button>
@@ -1015,19 +951,16 @@ body {
 
   // All 12 bingo lines (positions 0..24)
   const LINES = [
-    // rows
     [0, 1, 2, 3, 4],
     [5, 6, 7, 8, 9],
     [10, 11, 12, 13, 14],
     [15, 16, 17, 18, 19],
     [20, 21, 22, 23, 24],
-    // cols
     [0, 5, 10, 15, 20],
     [1, 6, 11, 16, 21],
     [2, 7, 12, 17, 22],
     [3, 8, 13, 18, 23],
     [4, 9, 14, 19, 24],
-    // diagonals
     [0, 6, 12, 18, 24],
     [4, 8, 12, 16, 20]
   ];
@@ -1049,9 +982,8 @@ body {
   const sigCtx = sigCanvas.getContext("2d");
   const sigPlaceholder = document.getElementById("sig-placeholder");
   const btnClearSig = document.getElementById("btn-clear-sig");
-  const colorDots = Array.from(document.querySelectorAll(".chalk-dot"));
+  const colorDots = Array.from(document.querySelectorAll(".pen-dot"));
   const btnUnmark = document.getElementById("btn-unmark");
-  const btnQuickCheck = document.getElementById("btn-quick-check");
   const btnSaveCell = document.getElementById("btn-save-cell");
 
   const bingoPopupEl = document.getElementById("bingo-popup");
@@ -1073,7 +1005,7 @@ body {
   // Signature pad state
   let sigDrawing = false;
   let sigHasInk = false;
-  let sigColor = "#FFE066";
+  let sigColor = "#1F2D2A";
   let lastX = 0;
   let lastY = 0;
 
@@ -1156,7 +1088,7 @@ body {
 
   colorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
-      sigColor = dot.getAttribute("data-color") || "#FFE066";
+      sigColor = dot.getAttribute("data-color") || "#1F2D2A";
       colorDots.forEach((d) => d.classList.toggle("active", d === dot));
     });
   });
@@ -1164,10 +1096,9 @@ body {
   function exportSignatureDataUrl() {
     if (!sigHasInk) return "";
     try {
-      // Scale down slightly for compact localStorage usage
       const tmp = document.createElement("canvas");
       tmp.width = 320;
-      tmp.height = 140;
+      tmp.height = 148;
       const tctx = tmp.getContext("2d");
       tctx.drawImage(sigCanvas, 0, 0, tmp.width, tmp.height);
       return tmp.toDataURL("image/png");
@@ -1260,7 +1191,7 @@ body {
   }
 
   function launchConfetti() {
-    const colors = ["#FFE066", "#FF7B72", "#7CE8B5", "#85D4FF", "#F6F7F2"];
+    const colors = ["#1FB58D", "#F26492", "#7CE8B5", "#FF9EB9", "#FFE066"];
     for (let i = 0; i < 36; i++) {
       const piece = document.createElement("div");
       piece.className = "confetti-piece";
@@ -1317,7 +1248,6 @@ body {
     bingoCountEl.textContent = bingoCount + "줄";
     bingoPillEl.classList.toggle("bingo-active", bingoCount > 0);
 
-    // Banner
     if (checkedCount === 25) {
       bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 완성!";
       bingoBannerEl.classList.add("show");
@@ -1328,7 +1258,6 @@ body {
       bingoBannerEl.classList.remove("show");
     }
 
-    // Near-bingo hint
     lineStatusEl.innerHTML = "";
     if (checkedCount < 25 && nearLines > 0) {
       const chip = document.createElement("span");
@@ -1337,7 +1266,6 @@ body {
       lineStatusEl.appendChild(chip);
     }
 
-    // Grid cells
     gridEl.innerHTML = "";
     order.forEach((promptId, pos) => {
       const cell = document.createElement("button");
@@ -1357,7 +1285,7 @@ body {
           cell.classList.add("has-sig");
           const sigImg = document.createElement("img");
           sigImg.className = "cell-sig";
-          sigImg.alt = (st.name || "친구") + " 서명";
+          sigImg.alt = (st.name || "동료") + " 서명";
           sigImg.src = st.sig;
           cell.appendChild(sigImg);
         }
@@ -1366,8 +1294,6 @@ body {
           nameEl.className = "cell-name";
           nameEl.textContent = st.name;
           cell.appendChild(nameEl);
-        } else if (!st.sig) {
-          cell.classList.add("stamp-only");
         }
       }
 
@@ -1397,7 +1323,6 @@ body {
     friendInput.value = (st && st.name) ? st.name : "";
     loadSigIntoPad((st && st.sig) ? st.sig : "");
     btnUnmark.style.display = (st && st.done) ? "block" : "none";
-    btnQuickCheck.style.display = (st && st.done) ? "none" : "block";
     btnSaveCell.textContent = (st && st.done) ? "수정하기" : "저장하기";
     cellModal.classList.add("open");
   }
@@ -1407,17 +1332,24 @@ body {
     activePromptId = null;
   }
 
-  function saveCurrentCell(includeDetails) {
+  function saveCurrentCell() {
     if (activePromptId === null) return;
-    const name = includeDetails ? friendInput.value.trim() : "";
-    const sig = includeDetails ? exportSignatureDataUrl() : "";
+    const name = friendInput.value.trim();
+    const sig = exportSignatureDataUrl();
+    if (!name && !sig) {
+      showToast("이름과 서명을 입력해 주세요!");
+      return;
+    }
+    if (!sig) {
+      showToast("서명도 한 번 쓱 그려 주세요!");
+      return;
+    }
     saveCell(activePromptId, name, sig);
     closeCellModal();
     render(true);
   }
 
-  btnSaveCell.addEventListener("click", () => saveCurrentCell(true));
-  btnQuickCheck.addEventListener("click", () => saveCurrentCell(false));
+  btnSaveCell.addEventListener("click", saveCurrentCell);
   btnUnmark.addEventListener("click", () => {
     if (activePromptId === null) return;
     removeCell(activePromptId);
@@ -1428,7 +1360,7 @@ body {
   friendInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      saveCurrentCell(true);
+      friendInput.blur();
     }
   });
 
@@ -1457,7 +1389,7 @@ body {
     for (let id = 0; id < 25; id++) {
       const st = loadCell(id);
       if (st && st.done) {
-        items.push({ id, name: st.name || "체크 완료", sig: st.sig || "", ts: st.ts || 0 });
+        items.push({ id, name: st.name || "서명 완료", sig: st.sig || "", ts: st.ts || 0 });
       }
     }
     items.sort((a, b) => b.ts - a.ts);
@@ -1467,7 +1399,7 @@ body {
     if (items.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = "아직 채운 칸이 없어요.\n빙고판에서 친구와 맞는 칸을 눌러 보세요!";
+      empty.textContent = "아직 채운 칸이 없어요.\n빙고판에서 동료의 이름과 서명을 모아 보세요!";
       recordsBodyEl.appendChild(empty);
     } else {
       const list = document.createElement("div");
