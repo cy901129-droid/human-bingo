@@ -295,10 +295,30 @@ body {
 .cell.done {
   background: rgba(255, 123, 114, 0.18);
   border-color: var(--chalk-coral);
+  justify-content: flex-start;
+  padding-top: 5px;
 }
 
 .cell.done .cell-text {
-  color: rgba(255, 244, 240, 0.92);
+  color: rgba(255, 244, 240, 0.88);
+  font-size: clamp(9.5px, 2.35vw, 12px);
+  line-height: 1.18;
+}
+
+.cell-sig {
+  margin-top: 3px;
+  width: 92%;
+  max-height: 28px;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.cell.done.has-sig .cell-name {
+  margin-top: 2px;
+  font-size: clamp(10px, 2.4vw, 12.5px);
 }
 
 .cell.done::after {
@@ -560,6 +580,93 @@ body {
   border-color: rgba(255, 123, 114, 0.55);
 }
 
+/* Signature pad */
+.sig-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.sig-header .field-label {
+  margin: 0;
+}
+
+.sig-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chalk-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.chalk-dot.active {
+  border-color: #FFFFFF;
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.sig-clear-btn {
+  appearance: none;
+  border: 1px solid var(--sheet-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--chalk-dim);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sig-clear-btn:active {
+  transform: scale(0.95);
+}
+
+.sig-pad-wrap {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  border: 2px dashed rgba(246, 247, 242, 0.38);
+  background: #122D23;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sig-pad-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.sig-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: rgba(246, 247, 242, 0.32);
+}
+
+.sig-placeholder.hidden {
+  display: none;
+}
+
 /* Record list */
 .record-list {
   display: flex;
@@ -586,15 +693,88 @@ body {
   word-break: keep-all;
 }
 
-.record-who {
+.record-right {
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.record-who {
   font-family: "Gaegu", "Pretendard", sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--chalk-yellow);
   background: rgba(255, 224, 102, 0.14);
-  padding: 3px 9px;
+  padding: 2px 9px;
   border-radius: 999px;
+}
+
+.record-sig {
+  width: 84px;
+  height: 32px;
+  object-fit: contain;
+  background: #122D23;
+  border: 1px solid rgba(246, 247, 242, 0.22);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+/* Celebratory Bingo Line Popup */
+.bingo-popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  background: rgba(8, 22, 17, 0.45);
+  padding: 20px;
+}
+
+.bingo-popup.show {
+  display: flex;
+}
+
+.bingo-popup-card {
+  background: linear-gradient(160deg, #1E4A39 0%, #132F24 100%);
+  border: 3px solid var(--chalk-yellow);
+  border-radius: 26px;
+  padding: 26px 32px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(255, 224, 102, 0.18);
+  animation: bingo-pop 0.34s cubic-bezier(0.18, 1.45, 0.35, 1);
+  max-width: 320px;
+  width: 100%;
+}
+
+@keyframes bingo-pop {
+  0% { transform: scale(0.65); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bingo-popup-emoji {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.bingo-popup-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 38px;
+  line-height: 1.15;
+  color: var(--chalk-yellow);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.32);
+}
+
+.bingo-popup-sub {
+  margin: 8px 0 0;
+  font-family: "Gaegu", "Pretendard", sans-serif;
+  font-size: 19px;
+  color: var(--chalk-white);
 }
 
 .empty-state {
@@ -714,7 +894,7 @@ body {
       <button type="button" class="close-btn" id="cell-modal-close" aria-label="닫기">×</button>
     </div>
 
-    <label class="field-label" for="friend-name-input">해당하는 친구 이름 (안 적어도 도장은 찍혀요)</label>
+    <label class="field-label" for="friend-name-input">해당하는 친구 이름</label>
     <input
       id="friend-name-input"
       class="text-input"
@@ -724,11 +904,34 @@ body {
       autocomplete="off"
     >
 
-    <div class="modal-actions">
-      <button type="button" class="btn-danger" id="btn-unmark" style="display:none;">도장 지우기</button>
-      <button type="button" class="btn-secondary" id="btn-quick-check">이름 없이 체크</button>
-      <button type="button" class="btn-primary" id="btn-save-cell">도장 쾅!</button>
+    <div class="sig-header">
+      <span class="field-label">직접 서명 받기</span>
+      <div class="sig-tools">
+        <button type="button" class="chalk-dot active" data-color="#FFE066" style="background:#FFE066;" aria-label="노랑 분필"></button>
+        <button type="button" class="chalk-dot" data-color="#F6F7F2" style="background:#F6F7F2;" aria-label="흰색 분필"></button>
+        <button type="button" class="chalk-dot" data-color="#FF7B72" style="background:#FF7B72;" aria-label="분홍 분필"></button>
+        <button type="button" class="sig-clear-btn" id="btn-clear-sig">서명 지우기</button>
+      </div>
     </div>
+    <div class="sig-pad-wrap">
+      <canvas id="sig-canvas" width="640" height="280"></canvas>
+      <div class="sig-placeholder" id="sig-placeholder">여기에 손가락으로 서명해 주세요</div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-danger" id="btn-unmark" style="display:none;">칸 비우기</button>
+      <button type="button" class="btn-secondary" id="btn-quick-check">서명 없이 체크</button>
+      <button type="button" class="btn-primary" id="btn-save-cell">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bingo Line Celebratory Popup -->
+<div class="bingo-popup" id="bingo-popup" role="alert" aria-live="assertive">
+  <div class="bingo-popup-card">
+    <div class="bingo-popup-emoji" id="bingo-popup-emoji">🎉</div>
+    <h2 class="bingo-popup-title" id="bingo-popup-title">빙고 1줄!</h2>
+    <p class="bingo-popup-sub" id="bingo-popup-sub">축하해요! 계속 모아 봐요</p>
   </div>
 </div>
 
@@ -842,9 +1045,20 @@ body {
   const modalPosEl = document.getElementById("modal-pos");
   const modalPromptEl = document.getElementById("modal-prompt");
   const friendInput = document.getElementById("friend-name-input");
+  const sigCanvas = document.getElementById("sig-canvas");
+  const sigCtx = sigCanvas.getContext("2d");
+  const sigPlaceholder = document.getElementById("sig-placeholder");
+  const btnClearSig = document.getElementById("btn-clear-sig");
+  const colorDots = Array.from(document.querySelectorAll(".chalk-dot"));
   const btnUnmark = document.getElementById("btn-unmark");
   const btnQuickCheck = document.getElementById("btn-quick-check");
   const btnSaveCell = document.getElementById("btn-save-cell");
+
+  const bingoPopupEl = document.getElementById("bingo-popup");
+  const bingoPopupEmojiEl = document.getElementById("bingo-popup-emoji");
+  const bingoPopupTitleEl = document.getElementById("bingo-popup-title");
+  const bingoPopupSubEl = document.getElementById("bingo-popup-sub");
+  let popupTimer = null;
 
   const recordsModal = document.getElementById("records-modal");
   const recordsSummaryEl = document.getElementById("records-summary");
@@ -855,6 +1069,136 @@ body {
   let activePromptId = null;
   let lastBingoCount = 0;
   let toastTimer = null;
+
+  // Signature pad state
+  let sigDrawing = false;
+  let sigHasInk = false;
+  let sigColor = "#FFE066";
+  let lastX = 0;
+  let lastY = 0;
+
+  function configureSigCtx() {
+    sigCtx.lineCap = "round";
+    sigCtx.lineJoin = "round";
+    sigCtx.lineWidth = 7;
+    sigCtx.strokeStyle = sigColor;
+  }
+
+  function clearSigPad() {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    sigHasInk = false;
+    sigPlaceholder.classList.remove("hidden");
+  }
+
+  function loadSigIntoPad(dataUrl) {
+    clearSigPad();
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = function () {
+      sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height);
+      sigHasInk = true;
+      sigPlaceholder.classList.add("hidden");
+    };
+    img.src = dataUrl;
+  }
+
+  function getCanvasPos(e) {
+    const rect = sigCanvas.getBoundingClientRect();
+    const scaleX = sigCanvas.width / rect.width;
+    const scaleY = sigCanvas.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
+    };
+  }
+
+  sigCanvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    sigCanvas.setPointerCapture(e.pointerId);
+    const pos = getCanvasPos(e);
+    sigDrawing = true;
+    lastX = pos.x;
+    lastY = pos.y;
+    configureSigCtx();
+    sigCtx.beginPath();
+    sigCtx.moveTo(pos.x, pos.y);
+    sigCtx.lineTo(pos.x + 0.1, pos.y + 0.1);
+    sigCtx.stroke();
+    sigHasInk = true;
+    sigPlaceholder.classList.add("hidden");
+  });
+
+  sigCanvas.addEventListener("pointermove", (e) => {
+    if (!sigDrawing) return;
+    e.preventDefault();
+    const pos = getCanvasPos(e);
+    configureSigCtx();
+    sigCtx.beginPath();
+    sigCtx.moveTo(lastX, lastY);
+    sigCtx.lineTo(pos.x, pos.y);
+    sigCtx.stroke();
+    lastX = pos.x;
+    lastY = pos.y;
+  });
+
+  function stopDrawing(e) {
+    if (!sigDrawing) return;
+    sigDrawing = false;
+    if (e && e.pointerId !== undefined && sigCanvas.hasPointerCapture(e.pointerId)) {
+      sigCanvas.releasePointerCapture(e.pointerId);
+    }
+  }
+
+  sigCanvas.addEventListener("pointerup", stopDrawing);
+  sigCanvas.addEventListener("pointercancel", stopDrawing);
+
+  btnClearSig.addEventListener("click", clearSigPad);
+
+  colorDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      sigColor = dot.getAttribute("data-color") || "#FFE066";
+      colorDots.forEach((d) => d.classList.toggle("active", d === dot));
+    });
+  });
+
+  function exportSignatureDataUrl() {
+    if (!sigHasInk) return "";
+    try {
+      // Scale down slightly for compact localStorage usage
+      const tmp = document.createElement("canvas");
+      tmp.width = 320;
+      tmp.height = 140;
+      const tctx = tmp.getContext("2d");
+      tctx.drawImage(sigCanvas, 0, 0, tmp.width, tmp.height);
+      return tmp.toDataURL("image/png");
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function showBingoPopup(bingoCount, addedCount, isAllClear) {
+    if (isAllClear) {
+      bingoPopupEmojiEl.textContent = "🏆";
+      bingoPopupTitleEl.textContent = "올클리어!";
+      bingoPopupSubEl.textContent = "25칸 다 모았어요 · 빙고 " + bingoCount + "줄!";
+    } else {
+      bingoPopupEmojiEl.textContent = "🎉";
+      bingoPopupTitleEl.textContent = "빙고 " + bingoCount + "줄!";
+      bingoPopupSubEl.textContent = addedCount > 1
+        ? ("한 번에 " + addedCount + "줄 완성!")
+        : "다음 줄도 채워 봐요!";
+    }
+    bingoPopupEl.classList.add("show");
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => {
+      bingoPopupEl.classList.remove("show");
+    }, 2300);
+  }
+
+  bingoPopupEl.addEventListener("click", () => {
+    bingoPopupEl.classList.remove("show");
+    clearTimeout(popupTimer);
+  });
 
   function cellKey(id) {
     return "cell_" + id;
@@ -888,11 +1232,12 @@ body {
     return null;
   }
 
-  function saveCell(id, name) {
+  function saveCell(id, name, sig) {
     try {
       const payload = {
         done: true,
         name: (name || "").trim(),
+        sig: sig || "",
         ts: Date.now()
       };
       localStorage.setItem(cellKey(id), JSON.stringify(payload));
@@ -974,10 +1319,10 @@ body {
 
     // Banner
     if (checkedCount === 25) {
-      bingoBannerEl.textContent = "🎉 올클리어! 25칸을 다 채웠어요!";
+      bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 완성!";
       bingoBannerEl.classList.add("show");
     } else if (bingoCount > 0) {
-      bingoBannerEl.textContent = "🎉 " + bingoCount + "빙고 완성!";
+      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성!";
       bingoBannerEl.classList.add("show");
     } else {
       bingoBannerEl.classList.remove("show");
@@ -1008,12 +1353,20 @@ body {
 
       if (st && st.done) {
         cell.classList.add("done");
+        if (st.sig) {
+          cell.classList.add("has-sig");
+          const sigImg = document.createElement("img");
+          sigImg.className = "cell-sig";
+          sigImg.alt = (st.name || "친구") + " 서명";
+          sigImg.src = st.sig;
+          cell.appendChild(sigImg);
+        }
         if (st.name) {
           const nameEl = document.createElement("span");
           nameEl.className = "cell-name";
           nameEl.textContent = st.name;
           cell.appendChild(nameEl);
-        } else {
+        } else if (!st.sig) {
           cell.classList.add("stamp-only");
         }
       }
@@ -1027,8 +1380,9 @@ body {
     });
 
     if (triggerCelebration && bingoCount > lastBingoCount) {
+      const addedCount = bingoCount - lastBingoCount;
       launchConfetti();
-      showToast(checkedCount === 25 ? "올클리어 축하해요!" : bingoCount + "빙고 달성!");
+      showBingoPopup(bingoCount, addedCount, checkedCount === 25);
     }
     lastBingoCount = bingoCount;
   }
@@ -1041,11 +1395,11 @@ body {
     modalPosEl.textContent = row + "줄 " + col + "번째 칸";
     modalPromptEl.textContent = PROMPTS[promptId].replace(/\n/g, " ");
     friendInput.value = (st && st.name) ? st.name : "";
+    loadSigIntoPad((st && st.sig) ? st.sig : "");
     btnUnmark.style.display = (st && st.done) ? "block" : "none";
     btnQuickCheck.style.display = (st && st.done) ? "none" : "block";
-    btnSaveCell.textContent = (st && st.done) ? "수정하기" : "도장 쾅!";
+    btnSaveCell.textContent = (st && st.done) ? "수정하기" : "저장하기";
     cellModal.classList.add("open");
-    setTimeout(() => friendInput.focus(), 80);
   }
 
   function closeCellModal() {
@@ -1053,10 +1407,11 @@ body {
     activePromptId = null;
   }
 
-  function saveCurrentCell(useName) {
+  function saveCurrentCell(includeDetails) {
     if (activePromptId === null) return;
-    const name = useName ? friendInput.value.trim() : "";
-    saveCell(activePromptId, name);
+    const name = includeDetails ? friendInput.value.trim() : "";
+    const sig = includeDetails ? exportSignatureDataUrl() : "";
+    saveCell(activePromptId, name, sig);
     closeCellModal();
     render(true);
   }
@@ -1102,7 +1457,7 @@ body {
     for (let id = 0; id < 25; id++) {
       const st = loadCell(id);
       if (st && st.done) {
-        items.push({ id, name: st.name || "체크 완료", ts: st.ts || 0 });
+        items.push({ id, name: st.name || "체크 완료", sig: st.sig || "", ts: st.ts || 0 });
       }
     }
     items.sort((a, b) => b.ts - a.ts);
@@ -1123,11 +1478,21 @@ body {
         const q = document.createElement("div");
         q.className = "record-q";
         q.textContent = PROMPTS[item.id].replace(/\n/g, " ");
+        const right = document.createElement("div");
+        right.className = "record-right";
         const who = document.createElement("div");
         who.className = "record-who";
         who.textContent = item.name;
+        right.appendChild(who);
+        if (item.sig) {
+          const sigImg = document.createElement("img");
+          sigImg.className = "record-sig";
+          sigImg.alt = item.name + " 서명";
+          sigImg.src = item.sig;
+          right.appendChild(sigImg);
+        }
         row.appendChild(q);
-        row.appendChild(who);
+        row.appendChild(right);
         list.appendChild(row);
       }
       recordsBodyEl.appendChild(list);
