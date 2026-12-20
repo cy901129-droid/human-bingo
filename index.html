@@ -143,8 +143,8 @@ body {
   background: var(--surface);
   border: 1.5px solid var(--mint-border);
   border-radius: 14px;
-  padding: 6px 10px;
-  min-width: 64px;
+  padding: 5px 8px;
+  min-width: 54px;
   text-align: center;
   box-shadow: var(--shadow-sm);
 }
@@ -158,9 +158,14 @@ body {
   background: var(--pink-soft);
 }
 
+.score-pill.total-pill {
+  border-color: #F5C76A;
+  background: #FFFBEF;
+}
+
 .score-num {
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.1;
   color: var(--mint-dark);
   font-variant-numeric: tabular-nums;
@@ -168,6 +173,10 @@ body {
 
 .score-pill.bingo-pill .score-num {
   color: var(--pink-dark);
+}
+
+.score-pill.total-pill .score-num {
+  color: #C77A00;
 }
 
 .score-label {
@@ -800,6 +809,10 @@ body {
         <div class="score-num" id="bingo-count">0줄</div>
         <div class="score-label">빙고</div>
       </div>
+      <div class="score-pill total-pill">
+        <div class="score-num" id="total-score">0점</div>
+        <div class="score-label">점수</div>
+      </div>
     </div>
   </header>
 
@@ -817,7 +830,7 @@ body {
     <button type="button" class="tray-btn danger" id="btn-reset">🧹 초기화</button>
   </div>
 
-  <p class="hint-line">체크한 이름과 서명은 자동 저장돼요. 순서를 섞어도 기록은 그대로 남아요!</p>
+  <p class="hint-line">1칸당 +2점 · 빙고 1줄 보너스 +10점! 순서 섞어도 기록은 그대로 남아요.</p>
 </main>
 
 <!-- Cell edit modal -->
@@ -968,6 +981,7 @@ body {
   const gridEl = document.getElementById("bingo-grid");
   const checkedCountEl = document.getElementById("checked-count");
   const bingoCountEl = document.getElementById("bingo-count");
+  const totalScoreEl = document.getElementById("total-score");
   const bingoPillEl = document.getElementById("bingo-pill");
   const bingoBannerEl = document.getElementById("bingo-banner");
   const lineStatusEl = document.getElementById("line-status");
@@ -1000,6 +1014,7 @@ body {
 
   let activePromptId = null;
   let lastBingoCount = 0;
+  let lastCheckedCount = 0;
   let toastTimer = null;
 
   // Signature pad state
@@ -1107,23 +1122,22 @@ body {
     }
   }
 
-  function showBingoPopup(bingoCount, addedCount, isAllClear) {
+  function showBingoPopup(bingoCount, addedCount, isAllClear, totalScore) {
+    const bonusPoints = addedCount * 10;
     if (isAllClear) {
       bingoPopupEmojiEl.textContent = "🏆";
       bingoPopupTitleEl.textContent = "올클리어!";
-      bingoPopupSubEl.textContent = "25칸 다 모았어요 · 빙고 " + bingoCount + "줄!";
+      bingoPopupSubEl.textContent = "빙고 " + bingoCount + "줄 · 총 " + totalScore + "점!";
     } else {
       bingoPopupEmojiEl.textContent = "🎉";
       bingoPopupTitleEl.textContent = "빙고 " + bingoCount + "줄!";
-      bingoPopupSubEl.textContent = addedCount > 1
-        ? ("한 번에 " + addedCount + "줄 완성!")
-        : "다음 줄도 채워 봐요!";
+      bingoPopupSubEl.textContent = "보너스 +" + bonusPoints + "점! · 총 " + totalScore + "점";
     }
     bingoPopupEl.classList.add("show");
     clearTimeout(popupTimer);
     popupTimer = setTimeout(() => {
       bingoPopupEl.classList.remove("show");
-    }, 2300);
+    }, 2400);
   }
 
   bingoPopupEl.addEventListener("click", () => {
@@ -1243,16 +1257,18 @@ body {
     const order = loadOrder();
     const { states, checkedCount, bingoLines, bingoPositions, nearLines } = computeStatus(order);
     const bingoCount = bingoLines.length;
+    const totalScore = checkedCount * 2 + bingoCount * 10;
 
     checkedCountEl.textContent = checkedCount + "/25";
     bingoCountEl.textContent = bingoCount + "줄";
+    totalScoreEl.textContent = totalScore + "점";
     bingoPillEl.classList.toggle("bingo-active", bingoCount > 0);
 
     if (checkedCount === 25) {
-      bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 완성!";
+      bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 · 총 " + totalScore + "점!";
       bingoBannerEl.classList.add("show");
     } else if (bingoCount > 0) {
-      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성!";
+      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성! · 현재 " + totalScore + "점";
       bingoBannerEl.classList.add("show");
     } else {
       bingoBannerEl.classList.remove("show");
@@ -1305,12 +1321,19 @@ body {
       gridEl.appendChild(cell);
     });
 
-    if (triggerCelebration && bingoCount > lastBingoCount) {
-      const addedCount = bingoCount - lastBingoCount;
-      launchConfetti();
-      showBingoPopup(bingoCount, addedCount, checkedCount === 25);
+    if (triggerCelebration) {
+      if (bingoCount > lastBingoCount) {
+        const addedCount = bingoCount - lastBingoCount;
+        launchConfetti();
+        showBingoPopup(bingoCount, addedCount, checkedCount === 25, totalScore);
+      } else if (checkedCount > lastCheckedCount) {
+        showToast("+2점! 현재 총 " + totalScore + "점");
+      } else {
+        showToast("수정 내용을 저장했어요!");
+      }
     }
     lastBingoCount = bingoCount;
+    lastCheckedCount = checkedCount;
   }
 
   function openCellModal(promptId, pos) {
@@ -1393,7 +1416,10 @@ body {
       }
     }
     items.sort((a, b) => b.ts - a.ts);
-    recordsSummaryEl.textContent = items.length + "칸 완료";
+    const status = computeStatus(loadOrder());
+    const cellPts = items.length * 2;
+    const bingoPts = status.bingoLines.length * 10;
+    recordsSummaryEl.textContent = items.length + "칸(" + cellPts + "점) + 빙고 " + status.bingoLines.length + "줄(" + bingoPts + "점) = " + (cellPts + bingoPts) + "점";
     recordsBodyEl.innerHTML = "";
 
     if (items.length === 0) {
@@ -1461,6 +1487,7 @@ body {
       removeCell(id);
     }
     lastBingoCount = 0;
+    lastCheckedCount = 0;
     closeResetModal();
     render(false);
     showToast("빙고판을 깨끗하게 지웠어요!");
@@ -1468,7 +1495,9 @@ body {
 
   // Initial render (does NOT write to localStorage on load!)
   const initialOrder = loadOrder();
-  lastBingoCount = computeStatus(initialOrder).bingoLines.length;
+  const initialStatus = computeStatus(initialOrder);
+  lastBingoCount = initialStatus.bingoLines.length;
+  lastCheckedCount = initialStatus.checkedCount;
   render(false);
 })();
 </script>
