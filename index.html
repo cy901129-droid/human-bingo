@@ -61,7 +61,7 @@ body {
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
-  padding-bottom: calc(26px + var(--safe-bottom));
+  padding-bottom: calc(40px + var(--safe-bottom));
 }
 
 /* Confetti */
@@ -449,13 +449,16 @@ body {
 }
 
 .brand-credit {
-  text-align: center;
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  border: 1px solid var(--mint-line);
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 13px;
+  font-size: 13.5px;
   letter-spacing: 0.01em;
   color: var(--mint-deep);
-  opacity: 0.85;
-  margin: 2px 0 0;
 }
 
 /* Bottom Sheet / Modal */
@@ -879,6 +882,7 @@ body {
   <header class="hero">
     <h1 class="board-title">어떤 동료가 있을까요?</h1>
     <p class="board-subtitle">이름 쓰고 서명 모아서 빙고를 완성해 보세요</p>
+    <p class="brand-credit">by. 기업교육컨설팅 시너지드림</p>
   </header>
 
   <section class="stats-card" aria-label="진행 현황">
@@ -921,7 +925,6 @@ body {
   </nav>
 
   <p class="hint-line">1칸당 +2점 · 빙고 1줄 보너스 +10점 (만점 170점)</p>
-  <p class="brand-credit">by. 기업교육컨설팅 시너지드림</p>
 </main>
 
 <!-- Cell edit modal -->
