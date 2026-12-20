@@ -260,10 +260,13 @@ body {
 
 .cell-text {
   font-family: "Pretendard", sans-serif;
-  font-size: clamp(11px, 2.8vw, 13.5px);
+  font-size: clamp(10.6px, 2.75vw, 13px);
   font-weight: 700;
   line-height: 1.24;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-align: center;
+  white-space: pre-line;
+  text-wrap: balance;
   word-break: keep-all;
   overflow-wrap: anywhere;
   position: relative;
@@ -943,33 +946,33 @@ body {
     // Row 1
     "나와 같은 달에\n태어난 사람",
     "형제 중\n막내인 사람",
-    "양말이 검은색인\n사람",
+    "양말이\n검은색인 사람",
     "반려동물과\n함께 사는 사람",
-    "오늘 아침을 먹고\n출근한 사람",
+    "오늘 아침 먹고\n출근한 사람",
     // Row 2
     "방송에 잠깐이라도\n나와 본 사람",
     "이름에 'ㅎ'이\n들어가는 사람",
-    "출근 시간이\n30분 이상 걸리는 사람",
+    "출근 30분 이상\n걸리는 사람",
     "외동인 사람",
     "염색한 사람",
     // Row 3
     "반지를 낀 사람",
     "가족이 5명\n이상인 사람",
-    "서울이 고향인\n사람",
-    "연예인을 본 적\n있는 사람",
+    "서울이\n고향인 사람",
+    "연예인을\n본 적 있는 사람",
     "혈액형이\n같은 사람",
     // Row 4
     "운전면허증이\n있는 사람",
-    "해외에 거주해 본\n적이 있는 사람",
+    "해외 거주해 본\n적 있는 사람",
     "MBTI가\nJ인 사람",
     "커피를 마시지\n않는 사람",
     "최애 라면이\n같은 사람",
     // Row 5
-    "안경을 5년 이상\n쓴 사람",
-    "악기를 배운 적이\n있는 사람",
-    "한 달 안에 영화관을\n다녀온 사람",
-    "나와 휴대폰 번호\n맨 뒤 숫자가 같은 사람",
-    "지난 일요일에\n집에만 있었던 사람"
+    "안경 5년 이상\n쓴 사람",
+    "악기 배운 적\n있는 사람",
+    "한 달 안에\n영화관 간 사람",
+    "휴대폰 뒷자리\n숫자 같은 사람",
+    "지난 일요일\n집콕한 사람"
   ];
 
   const DEFAULT_ORDER = Array.from({ length: 25 }, (_, i) => i);
@@ -1312,7 +1315,7 @@ body {
       const st = states[promptId];
       const textEl = document.createElement("span");
       textEl.className = "cell-text";
-      textEl.textContent = PROMPTS[promptId].replace(/\n/g, " ");
+      textEl.textContent = PROMPTS[promptId];
       cell.appendChild(textEl);
 
       if (st && st.done) {
