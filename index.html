@@ -925,7 +925,7 @@ body {
     </button>
   </nav>
 
-  <p class="hint-line">1칸당 +2점 · 빙고 1줄 보너스 +10점 (만점 170점)</p>
+  <p class="hint-line">1칸당 +20점 · 빙고 1줄 보너스 +100점 (만점 1,700점)</p>
 </main>
 
 <!-- Cell edit modal -->
@@ -971,7 +971,7 @@ body {
   <div class="bingo-popup-card">
     <div class="bingo-popup-emoji" id="bingo-popup-emoji">🎉</div>
     <h2 class="bingo-popup-title" id="bingo-popup-title">빙고 1줄!</h2>
-    <p class="bingo-popup-sub" id="bingo-popup-sub">보너스 +10점!</p>
+    <p class="bingo-popup-sub" id="bingo-popup-sub">보너스 +100점!</p>
   </div>
 </div>
 
@@ -1069,6 +1069,12 @@ body {
     [0, 6, 12, 18, 24],
     [4, 8, 12, 16, 20]
   ];
+
+  const CELL_POINTS = 20;
+  const BINGO_POINTS = 100;
+  function formatScore(n) {
+    return Number(n).toLocaleString("ko-KR");
+  }
 
   const gridEl = document.getElementById("bingo-grid");
   const checkedCountEl = document.getElementById("checked-count");
@@ -1213,15 +1219,15 @@ body {
   }
 
   function showBingoPopup(bingoCount, addedCount, isAllClear, totalScore) {
-    const bonusPoints = addedCount * 10;
+    const bonusPoints = addedCount * BINGO_POINTS;
     if (isAllClear) {
       bingoPopupEmojiEl.textContent = "🏆";
       bingoPopupTitleEl.textContent = "올클리어!";
-      bingoPopupSubEl.textContent = "빙고 " + bingoCount + "줄 · 총 " + totalScore + "점!";
+      bingoPopupSubEl.textContent = "빙고 " + bingoCount + "줄 · 총 " + formatScore(totalScore) + "점!";
     } else {
       bingoPopupEmojiEl.textContent = "🎉";
       bingoPopupTitleEl.textContent = "빙고 " + bingoCount + "줄!";
-      bingoPopupSubEl.textContent = "보너스 +" + bonusPoints + "점 · 총 " + totalScore + "점";
+      bingoPopupSubEl.textContent = "보너스 +" + formatScore(bonusPoints) + "점 · 총 " + formatScore(totalScore) + "점";
     }
     bingoPopupEl.classList.add("show");
     clearTimeout(popupTimer);
@@ -1347,18 +1353,18 @@ body {
     const order = loadOrder();
     const { states, checkedCount, bingoLines, bingoPositions, nearLines } = computeStatus(order);
     const bingoCount = bingoLines.length;
-    const totalScore = checkedCount * 2 + bingoCount * 10;
+    const totalScore = checkedCount * CELL_POINTS + bingoCount * BINGO_POINTS;
 
     checkedCountEl.textContent = checkedCount + "/25";
     bingoCountEl.textContent = bingoCount + "줄";
-    totalScoreEl.textContent = totalScore + "점";
+    totalScoreEl.textContent = formatScore(totalScore) + "점";
     progressFillEl.style.width = Math.round((checkedCount / 25) * 100) + "%";
 
     if (checkedCount === 25) {
-      bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 · 총 " + totalScore + "점!";
+      bingoBannerEl.textContent = "🏆 올클리어! 빙고 " + bingoCount + "줄 · 총 " + formatScore(totalScore) + "점!";
       bingoBannerEl.classList.add("show");
     } else if (bingoCount > 0) {
-      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성 · 현재 " + totalScore + "점";
+      bingoBannerEl.textContent = "🎉 빙고 " + bingoCount + "줄 완성 · 현재 " + formatScore(totalScore) + "점";
       bingoBannerEl.classList.add("show");
     } else {
       bingoBannerEl.classList.remove("show");
@@ -1416,7 +1422,7 @@ body {
         launchConfetti();
         showBingoPopup(bingoCount, addedCount, checkedCount === 25, totalScore);
       } else if (checkedCount > lastCheckedCount) {
-        showToast("+2점! 현재 총 " + totalScore + "점");
+        showToast("+" + CELL_POINTS + "점! 현재 총 " + formatScore(totalScore) + "점");
       } else {
         showToast("수정 내용을 저장했어요!");
       }
@@ -1499,9 +1505,9 @@ body {
     }
     items.sort((a, b) => b.ts - a.ts);
     const status = computeStatus(loadOrder());
-    const cellPts = items.length * 2;
-    const bingoPts = status.bingoLines.length * 10;
-    recordsSummaryEl.textContent = items.length + "칸(" + cellPts + "점) + 빙고 " + status.bingoLines.length + "줄(" + bingoPts + "점) = " + (cellPts + bingoPts) + "점";
+    const cellPts = items.length * CELL_POINTS;
+    const bingoPts = status.bingoLines.length * BINGO_POINTS;
+    recordsSummaryEl.textContent = items.length + "칸(" + formatScore(cellPts) + "점) + 빙고 " + status.bingoLines.length + "줄(" + formatScore(bingoPts) + "점) = " + formatScore(cellPts + bingoPts) + "점";
     recordsBodyEl.innerHTML = "";
 
     if (items.length === 0) {
